@@ -1,0 +1,506 @@
+{
+ "schemaVersion": 1,
+ "reviewStatus": "draft_unreviewed",
+ "note": "Demonstration questions aligned to mission learning objectives. Pending subject-matter-expert and native-language review.",
+ "questions": [
+  {
+   "id": "SP-Q1",
+   "version": 1,
+   "missionIds": [
+    "og-hazrec-l1-silent-pump"
+   ],
+   "concept": "stopped_not_safe",
+   "stemKey": "mcq.sp.q1.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.sp.q1.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.sp.q1.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.sp.q1.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.sp.q1.d"
+    }
+   ],
+   "correct": "b",
+   "explanationKey": "mcq.sp.q1.explain",
+   "referenceIds": [
+    "REF-HSE-HSG253",
+    "REF-OSHA-1910-147"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "SP-Q2",
+   "version": 1,
+   "missionIds": [
+    "og-hazrec-l1-silent-pump"
+   ],
+   "concept": "verify_isolation_evidence",
+   "stemKey": "mcq.sp.q2.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.sp.q2.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.sp.q2.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.sp.q2.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.sp.q2.d"
+    }
+   ],
+   "correct": "c",
+   "explanationKey": "mcq.sp.q2.explain",
+   "referenceIds": [
+    "REF-OISD-STD-105"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "SP-Q3",
+   "version": 1,
+   "missionIds": [
+    "og-hazrec-l1-silent-pump"
+   ],
+   "concept": "documented_evidence",
+   "stemKey": "mcq.sp.q3.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.sp.q3.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.sp.q3.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.sp.q3.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.sp.q3.d"
+    }
+   ],
+   "correct": "c",
+   "explanationKey": "mcq.sp.q3.explain",
+   "referenceIds": [
+    "REF-OISD-STD-105"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "SP-Q4",
+   "version": 1,
+   "missionIds": [
+    "og-hazrec-l1-silent-pump"
+   ],
+   "concept": "equipment_identification",
+   "stemKey": "mcq.sp.q4.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.sp.q4.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.sp.q4.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.sp.q4.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.sp.q4.d"
+    }
+   ],
+   "correct": "a",
+   "explanationKey": "mcq.sp.q4.explain",
+   "referenceIds": [
+    "REF-HSE-HSG253"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "SP-Q5",
+   "version": 1,
+   "missionIds": [
+    "og-hazrec-l1-silent-pump"
+   ],
+   "concept": "energy_sources_awareness",
+   "stemKey": "mcq.sp.q5.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.sp.q5.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.sp.q5.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.sp.q5.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.sp.q5.d"
+    }
+   ],
+   "correct": "d",
+   "explanationKey": "mcq.sp.q5.explain",
+   "referenceIds": [
+    "REF-OSHA-1910-147"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "CN-Q1",
+   "version": 1,
+   "missionIds": [
+    "cn-wah-l1-unsigned-tag"
+   ],
+   "concept": "looks_complete_not_safe",
+   "stemKey": "mcq.cn.q1.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.cn.q1.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.cn.q1.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.cn.q1.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.cn.q1.d"
+    }
+   ],
+   "correct": "b",
+   "explanationKey": "mcq.cn.q1.explain",
+   "referenceIds": [
+    "REF-OSHA-1926-SUBPART-L"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "CN-Q2",
+   "version": 1,
+   "missionIds": [
+    "cn-wah-l1-unsigned-tag"
+   ],
+   "concept": "scaffold_inspection_evidence",
+   "stemKey": "mcq.cn.q2.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.cn.q2.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.cn.q2.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.cn.q2.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.cn.q2.d"
+    }
+   ],
+   "correct": "c",
+   "explanationKey": "mcq.cn.q2.explain",
+   "referenceIds": [
+    "REF-OSHA-1926-SUBPART-L",
+    "REF-INDIA-BOCW-1996"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "CN-Q3",
+   "version": 1,
+   "missionIds": [
+    "cn-wah-l1-unsigned-tag"
+   ],
+   "concept": "documented_evidence",
+   "stemKey": "mcq.cn.q3.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.cn.q3.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.cn.q3.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.cn.q3.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.cn.q3.d"
+    }
+   ],
+   "correct": "a",
+   "explanationKey": "mcq.cn.q3.explain",
+   "referenceIds": [
+    "REF-INDIA-BOCW-1996"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "CN-Q4",
+   "version": 1,
+   "missionIds": [
+    "cn-wah-l1-unsigned-tag"
+   ],
+   "concept": "fall_hazard_awareness",
+   "stemKey": "mcq.cn.q4.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.cn.q4.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.cn.q4.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.cn.q4.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.cn.q4.d"
+    }
+   ],
+   "correct": "b",
+   "explanationKey": "mcq.cn.q4.explain",
+   "referenceIds": [
+    "REF-OSHA-1926-SUBPART-L"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "CN-Q5",
+   "version": 1,
+   "missionIds": [
+    "cn-wah-l1-unsigned-tag"
+   ],
+   "concept": "stop_work_authority",
+   "stemKey": "mcq.cn.q5.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.cn.q5.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.cn.q5.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.cn.q5.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.cn.q5.d"
+    }
+   ],
+   "correct": "d",
+   "explanationKey": "mcq.cn.q5.explain",
+   "referenceIds": [
+    "REF-INDIA-BOCW-1996"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "HM-Q1",
+   "version": 1,
+   "missionIds": [
+    "hm-guard-l1-open-guard"
+   ],
+   "concept": "closed_guard_not_safe",
+   "stemKey": "mcq.hm.q1.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.hm.q1.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.hm.q1.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.hm.q1.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.hm.q1.d"
+    }
+   ],
+   "correct": "a",
+   "explanationKey": "mcq.hm.q1.explain",
+   "referenceIds": [
+    "REF-OSHA-1910-212"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "HM-Q2",
+   "version": 1,
+   "missionIds": [
+    "hm-guard-l1-open-guard"
+   ],
+   "concept": "interlock_test_evidence",
+   "stemKey": "mcq.hm.q2.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.hm.q2.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.hm.q2.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.hm.q2.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.hm.q2.d"
+    }
+   ],
+   "correct": "c",
+   "explanationKey": "mcq.hm.q2.explain",
+   "referenceIds": [
+    "REF-OSHA-1910-212",
+    "REF-OSHA-1910-147"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "HM-Q3",
+   "version": 1,
+   "missionIds": [
+    "hm-guard-l1-open-guard"
+   ],
+   "concept": "documented_evidence",
+   "stemKey": "mcq.hm.q3.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.hm.q3.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.hm.q3.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.hm.q3.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.hm.q3.d"
+    }
+   ],
+   "correct": "b",
+   "explanationKey": "mcq.hm.q3.explain",
+   "referenceIds": [
+    "REF-INDIA-FACTORIES-ACT-1948"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "HM-Q4",
+   "version": 1,
+   "missionIds": [
+    "hm-guard-l1-open-guard"
+   ],
+   "concept": "moving_parts_awareness",
+   "stemKey": "mcq.hm.q4.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.hm.q4.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.hm.q4.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.hm.q4.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.hm.q4.d"
+    }
+   ],
+   "correct": "c",
+   "explanationKey": "mcq.hm.q4.explain",
+   "referenceIds": [
+    "REF-OSHA-1910-212",
+    "REF-INDIA-FACTORIES-ACT-1948"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  },
+  {
+   "id": "HM-Q5",
+   "version": 1,
+   "missionIds": [
+    "hm-guard-l1-open-guard"
+   ],
+   "concept": "stop_work_authority",
+   "stemKey": "mcq.hm.q5.stem",
+   "options": [
+    {
+     "id": "a",
+     "textKey": "mcq.hm.q5.a"
+    },
+    {
+     "id": "b",
+     "textKey": "mcq.hm.q5.b"
+    },
+    {
+     "id": "c",
+     "textKey": "mcq.hm.q5.c"
+    },
+    {
+     "id": "d",
+     "textKey": "mcq.hm.q5.d"
+    }
+   ],
+   "correct": "d",
+   "explanationKey": "mcq.hm.q5.explain",
+   "referenceIds": [
+    "REF-INDIA-FACTORIES-ACT-1948"
+   ],
+   "reviewStatus": "draft_unreviewed"
+  }
+ ]
+}

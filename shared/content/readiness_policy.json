@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "version": 2,
+  "reviewStatus": "draft_unreviewed",
+  "note": "Site-readiness recommendation policy used by the AI Readiness Agent. Thresholds and weights are provisional and must be reviewed by a qualified safety lead before operational use. The agent only RECOMMENDS; a supervisor must sign off every site-entry decision.",
+  "requiredMaxLevel": 1,
+  "recentWindow": 3,
+  "weights": {
+    "scenario_performance": 0.25,
+    "safety_behaviour": 0.3,
+    "knowledge": 0.2,
+    "hazard_recognition": 0.1,
+    "independence": 0.1,
+    "consistency": 0.05
+  },
+  "thresholds": {
+    "ready": 80,
+    "supervised": 65
+  },
+  "safetyCriticalConcepts": [
+    "stop_work_authority",
+    "verify_isolation_evidence",
+    "stopped_not_safe",
+    "scaffold_inspection_evidence",
+    "looks_complete_not_safe",
+    "interlock_test_evidence",
+    "closed_guard_not_safe"
+  ],
+  "minPassingAttemptsForReady": 2,
+  "minVariantsForReady": 2,
+  "fresherRequiresSupervision": true,
+  "maxEvidenceAgeDays": 90,
+  "penalties": {
+    "criticalLatest": 60,
+    "criticalPrior": 20,
+    "incorrectDecision": 10,
+    "hint": 8,
+    "mistake": 6,
+    "invalidAction": 3
+  }
+}

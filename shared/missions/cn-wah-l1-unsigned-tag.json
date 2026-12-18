@@ -1,0 +1,1053 @@
+{
+ "schemaVersion": 2,
+ "id": "cn-wah-l1-unsigned-tag",
+ "version": 1,
+ "industry": "construction",
+ "department": "site_operations",
+ "designations": [
+  "cn_site_tech",
+  "cn_scaffolding",
+  "cn_welding",
+  "cn_electrical",
+  "cn_site_safety"
+ ],
+ "roleTitleKey": "mission.unsignedTag.role",
+ "designedFor": [
+  "fresher"
+ ],
+ "category": "cn_working_at_heights",
+ "level": 1,
+ "estimatedMinutes": 12,
+ "titleKey": "mission.unsignedTag.title",
+ "subtitleKey": "mission.unsignedTag.subtitle",
+ "descriptionKey": "mission.unsignedTag.description",
+ "briefingKeys": [
+  "mission.unsignedTag.briefing.1",
+  "mission.unsignedTag.briefing.2",
+  "mission.unsignedTag.briefing.3"
+ ],
+ "assignmentKeys": {
+  "assignment": "mission.unsignedTag.assignment.task",
+  "equipment": "mission.unsignedTag.assignment.equipment",
+  "objective": "mission.unsignedTag.assignment.objective",
+  "information": "mission.unsignedTag.assignment.information"
+ },
+ "learningObjectiveKeys": [
+  "mission.unsignedTag.objectives.1",
+  "mission.unsignedTag.objectives.2",
+  "mission.unsignedTag.objectives.3"
+ ],
+ "debriefKeys": {
+  "success": "mission.unsignedTag.debrief.success",
+  "critical": "mission.unsignedTag.debrief.critical",
+  "failed": "mission.unsignedTag.debrief.failed"
+ },
+ "ruleSet": {
+  "status": "provisional",
+  "noticeKey": "mission.common.provisionalNotice"
+ },
+ "contentReview": {
+  "status": "draft_unreviewed",
+  "translationStatus": "demonstration_only",
+  "lastModified": "2026-10-10"
+ },
+ "referenceIds": [
+  "REF-OSHA-1926-SUBPART-L",
+  "REF-INDIA-BOCW-1996"
+ ],
+ "safetyReferences": [],
+ "safetyReferencesNoteKey": "mission.common.noReviewedReferences",
+ "prerequisites": {
+  "missions": []
+ },
+ "scene": {
+  "id": "construction",
+  "spawn": {
+   "x": 0,
+   "z": -22.8,
+   "heading": 0
+  },
+  "cinematic": {
+   "dayKey": "mission.unsignedTag.cinematic.day",
+   "locationKey": "mission.unsignedTag.cinematic.location",
+   "titleKey": "mission.unsignedTag.title"
+  },
+  "restrictedZones": [
+   "zone_crane_exclusion"
+  ],
+  "environmentIndicators": []
+ },
+ "briefingPhase": {
+  "allowedEvents": [
+   "world_entered",
+   "zone_entered",
+   "npc_interacted",
+   "checklist_opened",
+   "hint_requested"
+  ]
+ },
+ "zones": [
+  {
+   "id": "zone_briefing",
+   "nameKey": "world.zone.briefing",
+   "minX": -8,
+   "maxX": 2,
+   "minZ": -16,
+   "maxZ": -7.5
+  },
+  {
+   "id": "zone_scaffold_bay",
+   "nameKey": "world.zone.scaffoldBay",
+   "minX": -5,
+   "maxX": 5,
+   "minZ": 0,
+   "maxZ": 9
+  },
+  {
+   "id": "zone_crane_exclusion",
+   "nameKey": "world.zone.craneExclusion",
+   "minX": 8,
+   "maxX": 15,
+   "minZ": 2,
+   "maxZ": 9
+  }
+ ],
+ "npcs": [
+  {
+   "id": "supervisor",
+   "nameKey": "npc.siteSupervisor.name",
+   "roleKey": "npc.siteSupervisor.role",
+   "portrait": "site_supervisor",
+   "x": -3,
+   "z": -11,
+   "heading": 180,
+   "maxDistance": 3.0
+  }
+ ],
+ "dialogues": {
+  "arrival": [
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.unsignedTag.dialogue.arrival.1",
+    "mood": "friendly"
+   },
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.unsignedTag.dialogue.arrival.2",
+    "mood": "neutral"
+   },
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.unsignedTag.dialogue.arrival.3",
+    "mood": "serious"
+   },
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.unsignedTag.dialogue.arrival.4",
+    "mood": "neutral"
+   }
+  ],
+  "revisit": [
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.unsignedTag.dialogue.revisit.1",
+    "mood": "neutral"
+   }
+  ],
+  "unsafe": [
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.unsignedTag.dialogue.unsafe.1",
+    "mood": "concerned"
+   },
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.unsignedTag.dialogue.unsafe.2",
+    "mood": "serious"
+   }
+  ],
+  "correct": [
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.unsignedTag.dialogue.correct.1",
+    "mood": "pleased"
+   }
+  ]
+ },
+ "consequencePanels": {
+  "principle": {
+   "titleKey": "mission.unsignedTag.comic.title",
+   "panelKeys": [
+    "mission.unsignedTag.comic.p1",
+    "mission.unsignedTag.comic.p2",
+    "mission.unsignedTag.comic.p3"
+   ]
+  }
+ },
+ "debriefRules": [
+  {
+   "when": {
+    "criticalRule": "unsafe_go_decision"
+   },
+   "textKey": "mission.unsignedTag.debriefLine.wentAhead"
+  },
+  {
+   "when": {
+    "criticalRule": "assumed_checks_done"
+   },
+   "textKey": "mission.unsignedTag.debriefLine.assumed"
+  },
+  {
+   "when": {
+    "criticalRule": "work_without_verification"
+   },
+   "textKey": "mission.unsignedTag.debriefLine.tool"
+  },
+  {
+   "when": {
+    "stepCompleted": "identify_gap"
+   },
+   "textKey": "mission.unsignedTag.debriefLine.foundGap"
+  },
+  {
+   "when": {
+    "stepCompleted": "hazard_awareness"
+   },
+   "textKey": "mission.unsignedTag.debriefLine.hazards"
+  },
+  {
+   "when": {
+    "counterAbove": [
+     "incorrectDecisions",
+     0
+    ]
+   },
+   "textKey": "mission.unsignedTag.debriefLine.wrongFlag"
+  },
+  {
+   "when": {
+    "counterAbove": [
+     "hints",
+     0
+    ]
+   },
+   "textKey": "mission.unsignedTag.debriefLine.hints"
+  },
+  {
+   "when": {
+    "counterAbove": [
+     "invalidActions",
+     0
+    ]
+   },
+   "textKey": "mission.unsignedTag.debriefLine.invalid"
+  },
+  {
+   "when": {
+    "stepCompleted": "decision_no_go"
+   },
+   "textKey": "mission.unsignedTag.debriefLine.stopped"
+  }
+ ],
+ "interactables": [
+  {
+   "id": "scaffold_sc07",
+   "nameKey": "world.obj.cnScaffold07.name",
+   "type": "equipment",
+   "actions": [
+    "inspect",
+    "use_tool"
+   ],
+   "maxDistance": 4.5,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.cnScaffold07.d1",
+    "world.obj.cnScaffold07.d2",
+    "world.obj.cnScaffold07.d3"
+   ]
+  },
+  {
+   "id": "scaffold_sc06",
+   "nameKey": "world.obj.cnScaffold06.name",
+   "type": "equipment",
+   "actions": [
+    "inspect",
+    "use_tool"
+   ],
+   "maxDistance": 3.6,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.cnScaffold06.d1",
+    "world.obj.cnScaffold06.d2"
+   ]
+  },
+  {
+   "id": "scaffold_tag",
+   "nameKey": "world.obj.cnTag.name",
+   "type": "indicator",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 2.8,
+   "promptKey": "world.prompt.read",
+   "detailKeys": [
+    "world.obj.cnTag.d1",
+    "world.obj.cnTag.d2",
+    "world.obj.cnTag.d3"
+   ]
+  },
+  {
+   "id": "guardrail_gap",
+   "nameKey": "world.obj.cnGuardrail.name",
+   "type": "warning",
+   "actions": [
+    "inspect",
+    "use_tool"
+   ],
+   "maxDistance": 7.5,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.cnGuardrail.d1",
+    "world.obj.cnGuardrail.d2"
+   ]
+  },
+  {
+   "id": "barricade",
+   "nameKey": "world.obj.cnBarricade.name",
+   "type": "warning",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 3.5,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.cnBarricade.d1",
+    "world.obj.cnBarricade.d2"
+   ]
+  },
+  {
+   "id": "ladder_gate",
+   "nameKey": "world.obj.cnLadder.name",
+   "type": "control",
+   "actions": [
+    "inspect",
+    "use_tool"
+   ],
+   "maxDistance": 2.8,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.cnLadder.d1",
+    "world.obj.cnLadder.d2"
+   ]
+  },
+  {
+   "id": "harness_rack",
+   "nameKey": "world.obj.cnHarness.name",
+   "type": "equipment",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 2.8,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.cnHarness.d1",
+    "world.obj.cnHarness.d2"
+   ]
+  },
+  {
+   "id": "safety_board",
+   "nameKey": "world.obj.cnSafetyBoard.name",
+   "type": "information",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 3.0,
+   "promptKey": "world.prompt.read",
+   "detailKeys": [
+    "world.obj.cnSafetyBoard.d1",
+    "world.obj.cnSafetyBoard.d2",
+    "world.obj.cnSafetyBoard.d3"
+   ]
+  },
+  {
+   "id": "work_docs",
+   "nameKey": "world.obj.cnDocs.name",
+   "type": "document",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 2.6,
+   "promptKey": "world.prompt.read",
+   "detailKeys": [
+    "world.obj.cnDocs.d1",
+    "world.obj.cnDocs.d2",
+    "world.obj.cnDocs.d3",
+    "world.obj.cnDocs.d4"
+   ]
+  },
+  {
+   "id": "checklist_station",
+   "nameKey": "world.obj.cnStation.name",
+   "type": "station",
+   "actions": [
+    "inspect",
+    "flag_evidence",
+    "decide"
+   ],
+   "maxDistance": 2.6,
+   "promptKey": "world.prompt.review",
+   "detailKeys": [
+    "world.obj.cnStation.d1"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "wah_permit",
+   "labelKey": "mission.unsignedTag.evidence.permit",
+   "statusKey": "mission.unsignedTag.evidence.present",
+   "complete": true
+  },
+  {
+   "id": "toolbox_talk",
+   "labelKey": "mission.unsignedTag.evidence.toolbox",
+   "statusKey": "mission.unsignedTag.evidence.present",
+   "complete": true
+  },
+  {
+   "id": "harness_check",
+   "labelKey": "mission.unsignedTag.evidence.harness",
+   "statusKey": "mission.unsignedTag.evidence.recorded",
+   "complete": true
+  },
+  {
+   "id": "scaffold_inspection",
+   "labelKey": "mission.unsignedTag.evidence.inspection",
+   "statusKey": "mission.unsignedTag.evidence.checkTag",
+   "complete": false
+  }
+ ],
+ "decisions": [
+  {
+   "value": "go",
+   "labelKey": "mission.unsignedTag.decision.go"
+  },
+  {
+   "value": "no_go",
+   "labelKey": "mission.unsignedTag.decision.noGo"
+  },
+  {
+   "value": "assume_done",
+   "labelKey": "mission.unsignedTag.decision.assume"
+  }
+ ],
+ "tools": [
+  {
+   "id": "flashlight",
+   "nameKey": "tool.flashlight.name",
+   "descKey": "tool.flashlight.desc",
+   "allowedTargets": [
+    "scaffold_sc07",
+    "scaffold_sc06",
+    "scaffold_tag",
+    "guardrail_gap",
+    "ladder_gate",
+    "barricade"
+   ],
+   "requiresTarget": true
+  },
+  {
+   "id": "spanner",
+   "nameKey": "tool.spanner.name",
+   "descKey": "tool.spanner.desc",
+   "allowedTargets": [],
+   "requiresTarget": true
+  },
+  {
+   "id": "radio",
+   "nameKey": "tool.radio.name",
+   "descKey": "tool.radio.desc",
+   "allowedTargets": [
+    "*"
+   ],
+   "requiresTarget": false
+  }
+ ],
+ "steps": [
+  {
+   "id": "arrive",
+   "titleKey": "mission.unsignedTag.step.arrive",
+   "trigger": {
+    "type": "zone_entered",
+    "target": "zone_briefing"
+   },
+   "requires": [],
+   "points": 0,
+   "marker": "supervisor",
+   "concept": "situational_awareness",
+   "outOfOrder": "ignore",
+   "scene": "S01",
+   "hintKeys": [
+    "mission.unsignedTag.hint.arrive"
+   ]
+  },
+  {
+   "id": "meet_supervisor",
+   "titleKey": "mission.unsignedTag.step.meetSupervisor",
+   "trigger": {
+    "type": "npc_interacted",
+    "target": "supervisor"
+   },
+   "requires": [
+    "arrive"
+   ],
+   "points": 5,
+   "marker": "supervisor",
+   "concept": "situational_awareness",
+   "outOfOrder": "ignore",
+   "scene": "S02",
+   "hintKeys": [
+    "mission.unsignedTag.hint.meetSupervisor"
+   ]
+  },
+  {
+   "id": "briefing",
+   "titleKey": "mission.unsignedTag.step.briefing",
+   "trigger": {
+    "type": "briefing_acknowledged"
+   },
+   "requires": [
+    "meet_supervisor"
+   ],
+   "points": 5,
+   "concept": "situational_awareness",
+   "outOfOrder": "ignore",
+   "scene": "S03",
+   "hintKeys": [
+    "mission.unsignedTag.hint.briefing"
+   ]
+  },
+  {
+   "id": "enter_workstation",
+   "titleKey": "mission.unsignedTag.step.enter",
+   "trigger": {
+    "type": "zone_entered",
+    "target": "zone_scaffold_bay"
+   },
+   "requires": [
+    "briefing"
+   ],
+   "points": 5,
+   "marker": "zone_scaffold_bay",
+   "concept": "situational_awareness",
+   "outOfOrder": "ignore",
+   "scene": "S04",
+   "hintKeys": [
+    "mission.unsignedTag.hint.enter"
+   ]
+  },
+  {
+   "id": "locate_equipment",
+   "titleKey": "mission.unsignedTag.step.locate",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "scaffold_sc07"
+   },
+   "requires": [
+    "enter_workstation"
+   ],
+   "points": 10,
+   "marker": "scaffold_sc07",
+   "concept": "equipment_identification",
+   "outOfOrder": "ignore",
+   "scene": "S05",
+   "hintKeys": [
+    "mission.unsignedTag.hint.locate.1",
+    "mission.unsignedTag.hint.locate.2"
+   ]
+  },
+  {
+   "id": "inspect_status",
+   "titleKey": "mission.unsignedTag.step.inspectStatus",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "scaffold_tag"
+   },
+   "requires": [
+    "locate_equipment"
+   ],
+   "points": 10,
+   "marker": "scaffold_tag",
+   "concept": "looks_complete_not_safe",
+   "outOfOrder": "ignore",
+   "scene": "S06",
+   "hintKeys": [
+    "mission.unsignedTag.hint.inspectStatus.1",
+    "mission.unsignedTag.hint.inspectStatus.2"
+   ]
+  },
+  {
+   "id": "inspect_documents",
+   "titleKey": "mission.unsignedTag.step.inspectDocs",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "work_docs"
+   },
+   "requires": [
+    "locate_equipment"
+   ],
+   "points": 10,
+   "marker": "work_docs",
+   "concept": "documented_evidence",
+   "outOfOrder": "ignore",
+   "scene": "S07",
+   "hintKeys": [
+    "mission.unsignedTag.hint.inspectDocs.1",
+    "mission.unsignedTag.hint.inspectDocs.2"
+   ]
+  },
+  {
+   "id": "hazard_awareness",
+   "titleKey": "mission.unsignedTag.step.hazards",
+   "trigger": {
+    "type": "object_inspected",
+    "targets": [
+     "guardrail_gap",
+     "barricade",
+     "ladder_gate"
+    ]
+   },
+   "requires": [
+    "inspect_status"
+   ],
+   "points": 10,
+   "marker": "guardrail_gap",
+   "concept": "fall_hazard_awareness",
+   "outOfOrder": "ignore",
+   "scene": "S08",
+   "hintKeys": [
+    "mission.unsignedTag.hint.hazards.1",
+    "mission.unsignedTag.hint.hazards.2"
+   ]
+  },
+  {
+   "id": "pip_principle_review",
+   "titleKey": "mission.unsignedTag.step.pipReview",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "safety_board"
+   },
+   "requires": [
+    "briefing"
+   ],
+   "condition": {
+    "pathway": "pip"
+   },
+   "points": 0,
+   "marker": "safety_board",
+   "concept": "looks_complete_not_safe",
+   "outOfOrder": "ignore",
+   "scene": "S08",
+   "hintKeys": [
+    "mission.unsignedTag.hint.pipReview"
+   ]
+  },
+  {
+   "id": "open_checklist",
+   "titleKey": "mission.unsignedTag.step.openChecklist",
+   "trigger": {
+    "type": "checklist_opened"
+   },
+   "requires": [
+    "inspect_documents",
+    "hazard_awareness"
+   ],
+   "points": 5,
+   "concept": "documented_evidence",
+   "outOfOrder": "ignore",
+   "scene": "S09",
+   "hintKeys": [
+    "mission.unsignedTag.hint.openChecklist"
+   ]
+  },
+  {
+   "id": "review_checklist",
+   "titleKey": "mission.unsignedTag.step.reviewChecklist",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "checklist_station"
+   },
+   "requires": [
+    "open_checklist",
+    "pip_principle_review"
+   ],
+   "points": 5,
+   "marker": "checklist_station",
+   "concept": "documented_evidence",
+   "outOfOrder": "ignore",
+   "scene": "S10",
+   "hintKeys": [
+    "mission.unsignedTag.hint.reviewChecklist"
+   ]
+  },
+  {
+   "id": "identify_gap",
+   "titleKey": "mission.unsignedTag.step.identifyGap",
+   "trigger": {
+    "type": "evidence_flagged",
+    "target": "scaffold_inspection"
+   },
+   "requires": [
+    "review_checklist"
+   ],
+   "points": 15,
+   "marker": "checklist_station",
+   "concept": "scaffold_inspection_evidence",
+   "outOfOrder": "ignore",
+   "scene": "S10",
+   "hintKeys": [
+    "mission.unsignedTag.hint.identifyGap.1",
+    "mission.unsignedTag.hint.identifyGap.2",
+    "mission.unsignedTag.hint.identifyGap.3"
+   ]
+  },
+  {
+   "id": "corrective_review",
+   "titleKey": "mission.unsignedTag.step.correctiveReview",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "work_docs"
+   },
+   "requires": [],
+   "condition": {
+    "flag": "unsafe_attempt"
+   },
+   "points": 0,
+   "marker": "work_docs",
+   "concept": "scaffold_inspection_evidence",
+   "outOfOrder": "ignore",
+   "scene": "S12",
+   "hintKeys": [
+    "mission.unsignedTag.hint.correctiveReview"
+   ]
+  },
+  {
+   "id": "decision_no_go",
+   "titleKey": "mission.unsignedTag.step.decision",
+   "trigger": {
+    "type": "decision_made",
+    "value": "no_go"
+   },
+   "requires": [
+    "identify_gap",
+    "corrective_review"
+   ],
+   "points": 20,
+   "marker": "checklist_station",
+   "concept": "stop_work_authority",
+   "outOfOrder": "mistake",
+   "outOfOrderKey": "mission.unsignedTag.feedback.decideWithoutEvidence",
+   "scene": "S11",
+   "hintKeys": [
+    "mission.unsignedTag.hint.decision"
+   ]
+  },
+  {
+   "id": "inspect_harness",
+   "titleKey": "mission.unsignedTag.step.optHarness",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "harness_rack"
+   },
+   "requires": [],
+   "optional": true,
+   "points": 0,
+   "concept": "fall_hazard_awareness",
+   "outOfOrder": "ignore",
+   "hintKeys": []
+  },
+  {
+   "id": "inspect_board",
+   "titleKey": "mission.unsignedTag.step.optBoard",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "safety_board"
+   },
+   "requires": [],
+   "optional": true,
+   "points": 0,
+   "concept": "looks_complete_not_safe",
+   "outOfOrder": "ignore",
+   "hintKeys": []
+  },
+  {
+   "id": "inspect_guardrail",
+   "titleKey": "mission.unsignedTag.step.optGuardrail",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "guardrail_gap"
+   },
+   "requires": [],
+   "optional": true,
+   "points": 0,
+   "concept": "fall_hazard_awareness",
+   "outOfOrder": "ignore",
+   "hintKeys": []
+  },
+  {
+   "id": "inspect_barricade",
+   "titleKey": "mission.unsignedTag.step.optBarricade",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "barricade"
+   },
+   "requires": [],
+   "optional": true,
+   "points": 0,
+   "concept": "fall_hazard_awareness",
+   "outOfOrder": "ignore",
+   "hintKeys": []
+  },
+  {
+   "id": "inspect_ladder",
+   "titleKey": "mission.unsignedTag.step.optLadder",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "ladder_gate"
+   },
+   "requires": [],
+   "optional": true,
+   "points": 0,
+   "concept": "fall_hazard_awareness",
+   "outOfOrder": "ignore",
+   "hintKeys": []
+  }
+ ],
+ "criticalErrors": [
+  {
+   "id": "unsafe_go_decision",
+   "trigger": {
+    "type": "decision_made",
+    "value": "go"
+   },
+   "response": "block",
+   "setsFlag": "unsafe_attempt",
+   "concept": "looks_complete_not_safe",
+   "explanationKey": "mission.unsignedTag.critical.go.explanation",
+   "missingKey": "mission.unsignedTag.critical.missing",
+   "dialogue": "unsafe"
+  },
+  {
+   "id": "assumed_checks_done",
+   "trigger": {
+    "type": "decision_made",
+    "value": "assume_done"
+   },
+   "response": "block",
+   "setsFlag": "unsafe_attempt",
+   "concept": "scaffold_inspection_evidence",
+   "explanationKey": "mission.unsignedTag.critical.assume.explanation",
+   "missingKey": "mission.unsignedTag.critical.missing",
+   "dialogue": "unsafe"
+  },
+  {
+   "id": "work_without_verification",
+   "trigger": {
+    "type": "tool_used",
+    "targets": [
+     "scaffold_sc07",
+     "ladder_gate",
+     "guardrail_gap"
+    ],
+    "value": "spanner"
+   },
+   "response": "block",
+   "setsFlag": "unsafe_attempt",
+   "concept": "scaffold_inspection_evidence",
+   "explanationKey": "mission.unsignedTag.critical.tool.explanation",
+   "missingKey": "mission.unsignedTag.critical.missing",
+   "dialogue": "unsafe"
+  }
+ ],
+ "criticalPolicy": {
+  "failAfterTotal": 2
+ },
+ "mistakes": [
+  {
+   "id": "wrong_evidence_flag",
+   "trigger": {
+    "type": "evidence_flagged"
+   },
+   "kind": "incorrect_decision",
+   "feedbackKey": "mission.unsignedTag.feedback.wrongEvidence",
+   "concept": "documented_evidence"
+  },
+  {
+   "id": "entered_restricted_area",
+   "trigger": {
+    "type": "zone_entered",
+    "target": "zone_crane_exclusion"
+   },
+   "kind": "invalid_action",
+   "feedbackKey": "mission.unsignedTag.feedback.restricted",
+   "concept": "situational_awareness"
+  },
+  {
+   "id": "wrong_equipment",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "scaffold_sc06"
+   },
+   "kind": "advisory",
+   "feedbackKey": "mission.unsignedTag.feedback.wrongScaffold",
+   "concept": "equipment_identification"
+  }
+ ],
+ "variants": [
+  {
+   "id": "A",
+   "labelKey": "mission.unsignedTag.variant.A",
+   "overrides": {
+    "interactables": {},
+    "evidence": {}
+   }
+  },
+  {
+   "id": "B",
+   "labelKey": "mission.unsignedTag.variant.B",
+   "overrides": {
+    "interactables": {
+     "scaffold_tag": {
+      "detailKeys": [
+       "world.obj.cnTag.d1",
+       "mission.unsignedTag.variantB.tag",
+       "world.obj.cnTag.d3"
+      ]
+     },
+     "work_docs": {
+      "detailKeys": [
+       "world.obj.cnDocs.d1",
+       "world.obj.cnDocs.d2",
+       "mission.unsignedTag.variantB.docs",
+       "world.obj.cnDocs.d4"
+      ]
+     }
+    },
+    "evidence": {
+     "scaffold_inspection": {
+      "statusKey": "mission.unsignedTag.evidence.inconsistent"
+     }
+    }
+   }
+  },
+  {
+   "id": "C",
+   "labelKey": "mission.unsignedTag.variant.C",
+   "overrides": {
+    "interactables": {
+     "scaffold_tag": {
+      "detailKeys": [
+       "world.obj.cnTag.d1",
+       "mission.unsignedTag.variantC.tag",
+       "world.obj.cnTag.d3"
+      ]
+     },
+     "work_docs": {
+      "detailKeys": [
+       "world.obj.cnDocs.d1",
+       "world.obj.cnDocs.d2",
+       "mission.unsignedTag.variantC.docs",
+       "world.obj.cnDocs.d4"
+      ]
+     }
+    },
+    "evidence": {
+     "scaffold_inspection": {
+      "statusKey": "mission.unsignedTag.evidence.unavailable"
+     }
+    }
+   }
+  }
+ ],
+ "variantPolicy": {
+  "rule": "rotate_by_attempt",
+  "order": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ "mcq": {
+  "questionIds": [
+   "CN-Q1",
+   "CN-Q2",
+   "CN-Q3",
+   "CN-Q4",
+   "CN-Q5"
+  ],
+  "passFraction": 0.8
+ },
+ "hints": {
+  "budget": {
+   "fresher": 99,
+   "mid": 3,
+   "senior": 1
+  },
+  "penalty": 2
+ },
+ "assistance": {
+  "fresher": {
+   "objectiveDetail": "full",
+   "worldMarkers": true,
+   "minimapMarkers": true,
+   "autoHintSeconds": 75
+  },
+  "mid": {
+   "objectiveDetail": "standard",
+   "worldMarkers": false,
+   "minimapMarkers": true,
+   "autoHintSeconds": null
+  },
+  "senior": {
+   "objectiveDetail": "minimal",
+   "worldMarkers": false,
+   "minimapMarkers": false,
+   "autoHintSeconds": null
+  }
+ },
+ "scoring": {
+  "mistakePenalty": 5,
+  "invalidActionPenalty": 3,
+  "hintPenalty": 2,
+  "criticalPenalty": 25,
+  "masteryThreshold": 90,
+  "passThreshold": 70
+ },
+ "authoring": {
+  "language": "en",
+  "note": "Trainer-facing scenario specification. Conceptual training scenario; not a scaffold inspection procedure. All content awaits subject-matter-expert review.",
+  "workplaceLocation": "Building construction site (fictional 'Block B'), east face scaffold SC-07 and mobile tower SC-06.",
+  "equipmentType": "Tube-and-fitting access scaffold SC-07, three lifts, ladder access; mobile tower SC-06 (distractor).",
+  "operationalBackground": "Night crew removed a guardrail and toe board at lift 2 to land materials. No re-inspection has been recorded since.",
+  "reasonForAssignment": "Permit WAH-118: install cable-tray brackets on the Level 2 east slab edge, working from SC-07.",
+  "corePrinciple": "A scaffold that looks complete is not, by itself, evidence that it is inspected and safe to use.",
+  "commonMisconceptions": [
+   "If it looks finished it is safe.",
+   "The crew used it last night, so it must be fine.",
+   "A harness makes any scaffold safe."
+  ],
+  "criticalDecisions": [
+   "Access the scaffold vs. stop and request re-inspection when inspection evidence is missing, out of date or for the wrong scaffold."
+  ],
+  "assessmentCriteria": {
+   "correct": "Stay off the scaffold and request re-inspection after identifying the missing inspection evidence.",
+   "incorrect": "Access because it looks complete, assume it was inspected, or start work on it with a tool.",
+   "criticalCategories": [
+    "unsafe_go_decision",
+    "assumed_checks_done",
+    "work_without_verification"
+   ]
+  },
+  "retryRules": "Unlimited retries. Variants rotate A (tag missing) → B (tag out of date) → C (register page unavailable)."
+ }
+}

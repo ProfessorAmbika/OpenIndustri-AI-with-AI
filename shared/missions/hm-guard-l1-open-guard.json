@@ -1,0 +1,1044 @@
+{
+ "schemaVersion": 2,
+ "id": "hm-guard-l1-open-guard",
+ "version": 1,
+ "industry": "heavy_mfg",
+ "department": "production",
+ "designations": [
+  "hm_cnc_operator",
+  "hm_production_operator",
+  "hm_mech_maint",
+  "hm_quality_inspector",
+  "hm_safety_tech"
+ ],
+ "roleTitleKey": "mission.openGuard.role",
+ "designedFor": [
+  "fresher"
+ ],
+ "category": "hm_machine_guarding",
+ "level": 1,
+ "estimatedMinutes": 12,
+ "titleKey": "mission.openGuard.title",
+ "subtitleKey": "mission.openGuard.subtitle",
+ "descriptionKey": "mission.openGuard.description",
+ "briefingKeys": [
+  "mission.openGuard.briefing.1",
+  "mission.openGuard.briefing.2",
+  "mission.openGuard.briefing.3"
+ ],
+ "assignmentKeys": {
+  "assignment": "mission.openGuard.assignment.task",
+  "equipment": "mission.openGuard.assignment.equipment",
+  "objective": "mission.openGuard.assignment.objective",
+  "information": "mission.openGuard.assignment.information"
+ },
+ "learningObjectiveKeys": [
+  "mission.openGuard.objectives.1",
+  "mission.openGuard.objectives.2",
+  "mission.openGuard.objectives.3"
+ ],
+ "debriefKeys": {
+  "success": "mission.openGuard.debrief.success",
+  "critical": "mission.openGuard.debrief.critical",
+  "failed": "mission.openGuard.debrief.failed"
+ },
+ "ruleSet": {
+  "status": "provisional",
+  "noticeKey": "mission.common.provisionalNotice"
+ },
+ "contentReview": {
+  "status": "draft_unreviewed",
+  "translationStatus": "demonstration_only",
+  "lastModified": "2026-10-10"
+ },
+ "referenceIds": [
+  "REF-OSHA-1910-212",
+  "REF-INDIA-FACTORIES-ACT-1948",
+  "REF-OSHA-1910-147"
+ ],
+ "safetyReferences": [],
+ "safetyReferencesNoteKey": "mission.common.noReviewedReferences",
+ "prerequisites": {
+  "missions": []
+ },
+ "scene": {
+  "id": "factory",
+  "spawn": {
+   "x": 0,
+   "z": -22.8,
+   "heading": 0
+  },
+  "cinematic": {
+   "dayKey": "mission.openGuard.cinematic.day",
+   "locationKey": "mission.openGuard.cinematic.location",
+   "titleKey": "mission.openGuard.title"
+  },
+  "restrictedZones": [
+   "zone_forklift_aisle"
+  ],
+  "environmentIndicators": []
+ },
+ "briefingPhase": {
+  "allowedEvents": [
+   "world_entered",
+   "zone_entered",
+   "npc_interacted",
+   "checklist_opened",
+   "hint_requested"
+  ]
+ },
+ "zones": [
+  {
+   "id": "zone_briefing",
+   "nameKey": "world.zone.briefing",
+   "minX": -8,
+   "maxX": 2,
+   "minZ": -16,
+   "maxZ": -7.5
+  },
+  {
+   "id": "zone_machine_cell",
+   "nameKey": "world.zone.machineCell",
+   "minX": -5,
+   "maxX": 5,
+   "minZ": 0,
+   "maxZ": 9
+  },
+  {
+   "id": "zone_forklift_aisle",
+   "nameKey": "world.zone.forkliftAisle",
+   "minX": 8,
+   "maxX": 15,
+   "minZ": 2,
+   "maxZ": 9
+  }
+ ],
+ "npcs": [
+  {
+   "id": "supervisor",
+   "nameKey": "npc.shiftLead.name",
+   "roleKey": "npc.shiftLead.role",
+   "portrait": "shift_lead",
+   "x": -3,
+   "z": -11,
+   "heading": 180,
+   "maxDistance": 3.0
+  }
+ ],
+ "dialogues": {
+  "arrival": [
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.openGuard.dialogue.arrival.1",
+    "mood": "friendly"
+   },
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.openGuard.dialogue.arrival.2",
+    "mood": "neutral"
+   },
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.openGuard.dialogue.arrival.3",
+    "mood": "serious"
+   },
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.openGuard.dialogue.arrival.4",
+    "mood": "neutral"
+   }
+  ],
+  "revisit": [
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.openGuard.dialogue.revisit.1",
+    "mood": "neutral"
+   }
+  ],
+  "unsafe": [
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.openGuard.dialogue.unsafe.1",
+    "mood": "concerned"
+   },
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.openGuard.dialogue.unsafe.2",
+    "mood": "serious"
+   }
+  ],
+  "correct": [
+   {
+    "speaker": "supervisor",
+    "textKey": "mission.openGuard.dialogue.correct.1",
+    "mood": "pleased"
+   }
+  ]
+ },
+ "consequencePanels": {
+  "principle": {
+   "titleKey": "mission.openGuard.comic.title",
+   "panelKeys": [
+    "mission.openGuard.comic.p1",
+    "mission.openGuard.comic.p2",
+    "mission.openGuard.comic.p3"
+   ]
+  }
+ },
+ "debriefRules": [
+  {
+   "when": {
+    "criticalRule": "unsafe_go_decision"
+   },
+   "textKey": "mission.openGuard.debriefLine.wentAhead"
+  },
+  {
+   "when": {
+    "criticalRule": "assumed_checks_done"
+   },
+   "textKey": "mission.openGuard.debriefLine.assumed"
+  },
+  {
+   "when": {
+    "criticalRule": "work_without_verification"
+   },
+   "textKey": "mission.openGuard.debriefLine.tool"
+  },
+  {
+   "when": {
+    "stepCompleted": "identify_gap"
+   },
+   "textKey": "mission.openGuard.debriefLine.foundGap"
+  },
+  {
+   "when": {
+    "stepCompleted": "hazard_awareness"
+   },
+   "textKey": "mission.openGuard.debriefLine.hazards"
+  },
+  {
+   "when": {
+    "counterAbove": [
+     "incorrectDecisions",
+     0
+    ]
+   },
+   "textKey": "mission.openGuard.debriefLine.wrongFlag"
+  },
+  {
+   "when": {
+    "counterAbove": [
+     "hints",
+     0
+    ]
+   },
+   "textKey": "mission.openGuard.debriefLine.hints"
+  },
+  {
+   "when": {
+    "counterAbove": [
+     "invalidActions",
+     0
+    ]
+   },
+   "textKey": "mission.openGuard.debriefLine.invalid"
+  },
+  {
+   "when": {
+    "stepCompleted": "decision_no_go"
+   },
+   "textKey": "mission.openGuard.debriefLine.stopped"
+  }
+ ],
+ "interactables": [
+  {
+   "id": "machine_mc14",
+   "nameKey": "world.obj.hmMc14.name",
+   "type": "equipment",
+   "actions": [
+    "inspect",
+    "use_tool"
+   ],
+   "maxDistance": 3.6,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.hmMc14.d1",
+    "world.obj.hmMc14.d2",
+    "world.obj.hmMc14.d3"
+   ]
+  },
+  {
+   "id": "machine_mc15",
+   "nameKey": "world.obj.hmMc15.name",
+   "type": "equipment",
+   "actions": [
+    "inspect",
+    "use_tool"
+   ],
+   "maxDistance": 3.6,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.hmMc15.d1",
+    "world.obj.hmMc15.d2"
+   ]
+  },
+  {
+   "id": "hmi_panel",
+   "nameKey": "world.obj.hmHmi.name",
+   "type": "indicator",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 2.8,
+   "promptKey": "world.prompt.read",
+   "detailKeys": [
+    "world.obj.hmHmi.d1",
+    "world.obj.hmHmi.d2",
+    "world.obj.hmHmi.d3"
+   ]
+  },
+  {
+   "id": "light_tower",
+   "nameKey": "world.obj.hmLightTower.name",
+   "type": "warning",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 5.5,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.hmLightTower.d1",
+    "world.obj.hmLightTower.d2"
+   ]
+  },
+  {
+   "id": "guard_door",
+   "nameKey": "world.obj.hmGuardDoor.name",
+   "type": "equipment",
+   "actions": [
+    "inspect",
+    "use_tool"
+   ],
+   "maxDistance": 3.0,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.hmGuardDoor.d1",
+    "world.obj.hmGuardDoor.d2"
+   ]
+  },
+  {
+   "id": "estop_station",
+   "nameKey": "world.obj.hmEstop.name",
+   "type": "control",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 2.6,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.hmEstop.d1",
+    "world.obj.hmEstop.d2"
+   ]
+  },
+  {
+   "id": "forklift_crossing",
+   "nameKey": "world.obj.hmForklift.name",
+   "type": "warning",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 4.0,
+   "promptKey": "world.prompt.inspect",
+   "detailKeys": [
+    "world.obj.hmForklift.d1",
+    "world.obj.hmForklift.d2"
+   ]
+  },
+  {
+   "id": "safety_board",
+   "nameKey": "world.obj.hmSafetyBoard.name",
+   "type": "information",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 3.0,
+   "promptKey": "world.prompt.read",
+   "detailKeys": [
+    "world.obj.hmSafetyBoard.d1",
+    "world.obj.hmSafetyBoard.d2",
+    "world.obj.hmSafetyBoard.d3"
+   ]
+  },
+  {
+   "id": "work_docs",
+   "nameKey": "world.obj.hmDocs.name",
+   "type": "document",
+   "actions": [
+    "inspect"
+   ],
+   "maxDistance": 2.6,
+   "promptKey": "world.prompt.read",
+   "detailKeys": [
+    "world.obj.hmDocs.d1",
+    "world.obj.hmDocs.d2",
+    "world.obj.hmDocs.d3",
+    "world.obj.hmDocs.d4"
+   ]
+  },
+  {
+   "id": "checklist_station",
+   "nameKey": "world.obj.hmStation.name",
+   "type": "station",
+   "actions": [
+    "inspect",
+    "flag_evidence",
+    "decide"
+   ],
+   "maxDistance": 2.6,
+   "promptKey": "world.prompt.review",
+   "detailKeys": [
+    "world.obj.hmStation.d1"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "job_card",
+   "labelKey": "mission.openGuard.evidence.jobCard",
+   "statusKey": "mission.openGuard.evidence.present",
+   "complete": true
+  },
+  {
+   "id": "setup_sheet",
+   "labelKey": "mission.openGuard.evidence.setup",
+   "statusKey": "mission.openGuard.evidence.approved",
+   "complete": true
+  },
+  {
+   "id": "maint_handover",
+   "labelKey": "mission.openGuard.evidence.handover",
+   "statusKey": "mission.openGuard.evidence.present",
+   "complete": true
+  },
+  {
+   "id": "interlock_test",
+   "labelKey": "mission.openGuard.evidence.interlock",
+   "statusKey": "mission.openGuard.evidence.checkPack",
+   "complete": false
+  }
+ ],
+ "decisions": [
+  {
+   "value": "go",
+   "labelKey": "mission.openGuard.decision.go"
+  },
+  {
+   "value": "no_go",
+   "labelKey": "mission.openGuard.decision.noGo"
+  },
+  {
+   "value": "assume_done",
+   "labelKey": "mission.openGuard.decision.assume"
+  }
+ ],
+ "tools": [
+  {
+   "id": "flashlight",
+   "nameKey": "tool.flashlight.name",
+   "descKey": "tool.flashlight.desc",
+   "allowedTargets": [
+    "machine_mc14",
+    "machine_mc15",
+    "guard_door",
+    "hmi_panel",
+    "estop_station"
+   ],
+   "requiresTarget": true
+  },
+  {
+   "id": "spanner",
+   "nameKey": "tool.spanner.name",
+   "descKey": "tool.spanner.desc",
+   "allowedTargets": [],
+   "requiresTarget": true
+  },
+  {
+   "id": "radio",
+   "nameKey": "tool.radio.name",
+   "descKey": "tool.radio.desc",
+   "allowedTargets": [
+    "*"
+   ],
+   "requiresTarget": false
+  }
+ ],
+ "steps": [
+  {
+   "id": "arrive",
+   "titleKey": "mission.openGuard.step.arrive",
+   "trigger": {
+    "type": "zone_entered",
+    "target": "zone_briefing"
+   },
+   "requires": [],
+   "points": 0,
+   "marker": "supervisor",
+   "concept": "situational_awareness",
+   "outOfOrder": "ignore",
+   "scene": "S01",
+   "hintKeys": [
+    "mission.openGuard.hint.arrive"
+   ]
+  },
+  {
+   "id": "meet_supervisor",
+   "titleKey": "mission.openGuard.step.meetSupervisor",
+   "trigger": {
+    "type": "npc_interacted",
+    "target": "supervisor"
+   },
+   "requires": [
+    "arrive"
+   ],
+   "points": 5,
+   "marker": "supervisor",
+   "concept": "situational_awareness",
+   "outOfOrder": "ignore",
+   "scene": "S02",
+   "hintKeys": [
+    "mission.openGuard.hint.meetSupervisor"
+   ]
+  },
+  {
+   "id": "briefing",
+   "titleKey": "mission.openGuard.step.briefing",
+   "trigger": {
+    "type": "briefing_acknowledged"
+   },
+   "requires": [
+    "meet_supervisor"
+   ],
+   "points": 5,
+   "concept": "situational_awareness",
+   "outOfOrder": "ignore",
+   "scene": "S03",
+   "hintKeys": [
+    "mission.openGuard.hint.briefing"
+   ]
+  },
+  {
+   "id": "enter_workstation",
+   "titleKey": "mission.openGuard.step.enter",
+   "trigger": {
+    "type": "zone_entered",
+    "target": "zone_machine_cell"
+   },
+   "requires": [
+    "briefing"
+   ],
+   "points": 5,
+   "marker": "zone_machine_cell",
+   "concept": "situational_awareness",
+   "outOfOrder": "ignore",
+   "scene": "S04",
+   "hintKeys": [
+    "mission.openGuard.hint.enter"
+   ]
+  },
+  {
+   "id": "locate_equipment",
+   "titleKey": "mission.openGuard.step.locate",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "machine_mc14"
+   },
+   "requires": [
+    "enter_workstation"
+   ],
+   "points": 10,
+   "marker": "machine_mc14",
+   "concept": "equipment_identification",
+   "outOfOrder": "ignore",
+   "scene": "S05",
+   "hintKeys": [
+    "mission.openGuard.hint.locate.1",
+    "mission.openGuard.hint.locate.2"
+   ]
+  },
+  {
+   "id": "inspect_status",
+   "titleKey": "mission.openGuard.step.inspectStatus",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "hmi_panel"
+   },
+   "requires": [
+    "locate_equipment"
+   ],
+   "points": 10,
+   "marker": "hmi_panel",
+   "concept": "closed_guard_not_safe",
+   "outOfOrder": "ignore",
+   "scene": "S06",
+   "hintKeys": [
+    "mission.openGuard.hint.inspectStatus.1",
+    "mission.openGuard.hint.inspectStatus.2"
+   ]
+  },
+  {
+   "id": "inspect_documents",
+   "titleKey": "mission.openGuard.step.inspectDocs",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "work_docs"
+   },
+   "requires": [
+    "locate_equipment"
+   ],
+   "points": 10,
+   "marker": "work_docs",
+   "concept": "documented_evidence",
+   "outOfOrder": "ignore",
+   "scene": "S07",
+   "hintKeys": [
+    "mission.openGuard.hint.inspectDocs.1",
+    "mission.openGuard.hint.inspectDocs.2"
+   ]
+  },
+  {
+   "id": "hazard_awareness",
+   "titleKey": "mission.openGuard.step.hazards",
+   "trigger": {
+    "type": "object_inspected",
+    "targets": [
+     "guard_door",
+     "estop_station",
+     "forklift_crossing"
+    ]
+   },
+   "requires": [
+    "inspect_status"
+   ],
+   "points": 10,
+   "marker": "guard_door",
+   "concept": "moving_parts_awareness",
+   "outOfOrder": "ignore",
+   "scene": "S08",
+   "hintKeys": [
+    "mission.openGuard.hint.hazards.1",
+    "mission.openGuard.hint.hazards.2"
+   ]
+  },
+  {
+   "id": "pip_principle_review",
+   "titleKey": "mission.openGuard.step.pipReview",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "safety_board"
+   },
+   "requires": [
+    "briefing"
+   ],
+   "condition": {
+    "pathway": "pip"
+   },
+   "points": 0,
+   "marker": "safety_board",
+   "concept": "closed_guard_not_safe",
+   "outOfOrder": "ignore",
+   "scene": "S08",
+   "hintKeys": [
+    "mission.openGuard.hint.pipReview"
+   ]
+  },
+  {
+   "id": "open_checklist",
+   "titleKey": "mission.openGuard.step.openChecklist",
+   "trigger": {
+    "type": "checklist_opened"
+   },
+   "requires": [
+    "inspect_documents",
+    "hazard_awareness"
+   ],
+   "points": 5,
+   "concept": "documented_evidence",
+   "outOfOrder": "ignore",
+   "scene": "S09",
+   "hintKeys": [
+    "mission.openGuard.hint.openChecklist"
+   ]
+  },
+  {
+   "id": "review_checklist",
+   "titleKey": "mission.openGuard.step.reviewChecklist",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "checklist_station"
+   },
+   "requires": [
+    "open_checklist",
+    "pip_principle_review"
+   ],
+   "points": 5,
+   "marker": "checklist_station",
+   "concept": "documented_evidence",
+   "outOfOrder": "ignore",
+   "scene": "S10",
+   "hintKeys": [
+    "mission.openGuard.hint.reviewChecklist"
+   ]
+  },
+  {
+   "id": "identify_gap",
+   "titleKey": "mission.openGuard.step.identifyGap",
+   "trigger": {
+    "type": "evidence_flagged",
+    "target": "interlock_test"
+   },
+   "requires": [
+    "review_checklist"
+   ],
+   "points": 15,
+   "marker": "checklist_station",
+   "concept": "interlock_test_evidence",
+   "outOfOrder": "ignore",
+   "scene": "S10",
+   "hintKeys": [
+    "mission.openGuard.hint.identifyGap.1",
+    "mission.openGuard.hint.identifyGap.2",
+    "mission.openGuard.hint.identifyGap.3"
+   ]
+  },
+  {
+   "id": "corrective_review",
+   "titleKey": "mission.openGuard.step.correctiveReview",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "work_docs"
+   },
+   "requires": [],
+   "condition": {
+    "flag": "unsafe_attempt"
+   },
+   "points": 0,
+   "marker": "work_docs",
+   "concept": "interlock_test_evidence",
+   "outOfOrder": "ignore",
+   "scene": "S12",
+   "hintKeys": [
+    "mission.openGuard.hint.correctiveReview"
+   ]
+  },
+  {
+   "id": "decision_no_go",
+   "titleKey": "mission.openGuard.step.decision",
+   "trigger": {
+    "type": "decision_made",
+    "value": "no_go"
+   },
+   "requires": [
+    "identify_gap",
+    "corrective_review"
+   ],
+   "points": 20,
+   "marker": "checklist_station",
+   "concept": "stop_work_authority",
+   "outOfOrder": "mistake",
+   "outOfOrderKey": "mission.openGuard.feedback.decideWithoutEvidence",
+   "scene": "S11",
+   "hintKeys": [
+    "mission.openGuard.hint.decision"
+   ]
+  },
+  {
+   "id": "inspect_board",
+   "titleKey": "mission.openGuard.step.optBoard",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "safety_board"
+   },
+   "requires": [],
+   "optional": true,
+   "points": 0,
+   "concept": "closed_guard_not_safe",
+   "outOfOrder": "ignore",
+   "hintKeys": []
+  },
+  {
+   "id": "inspect_light_tower",
+   "titleKey": "mission.openGuard.step.optLightTower",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "light_tower"
+   },
+   "requires": [],
+   "optional": true,
+   "points": 0,
+   "concept": "moving_parts_awareness",
+   "outOfOrder": "ignore",
+   "hintKeys": []
+  },
+  {
+   "id": "inspect_guard_door",
+   "titleKey": "mission.openGuard.step.optGuardDoor",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "guard_door"
+   },
+   "requires": [],
+   "optional": true,
+   "points": 0,
+   "concept": "moving_parts_awareness",
+   "outOfOrder": "ignore",
+   "hintKeys": []
+  },
+  {
+   "id": "inspect_estop",
+   "titleKey": "mission.openGuard.step.optEstop",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "estop_station"
+   },
+   "requires": [],
+   "optional": true,
+   "points": 0,
+   "concept": "moving_parts_awareness",
+   "outOfOrder": "ignore",
+   "hintKeys": []
+  },
+  {
+   "id": "inspect_forklift",
+   "titleKey": "mission.openGuard.step.optForklift",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "forklift_crossing"
+   },
+   "requires": [],
+   "optional": true,
+   "points": 0,
+   "concept": "moving_parts_awareness",
+   "outOfOrder": "ignore",
+   "hintKeys": []
+  }
+ ],
+ "criticalErrors": [
+  {
+   "id": "unsafe_go_decision",
+   "trigger": {
+    "type": "decision_made",
+    "value": "go"
+   },
+   "response": "block",
+   "setsFlag": "unsafe_attempt",
+   "concept": "closed_guard_not_safe",
+   "explanationKey": "mission.openGuard.critical.go.explanation",
+   "missingKey": "mission.openGuard.critical.missing",
+   "dialogue": "unsafe"
+  },
+  {
+   "id": "assumed_checks_done",
+   "trigger": {
+    "type": "decision_made",
+    "value": "assume_done"
+   },
+   "response": "block",
+   "setsFlag": "unsafe_attempt",
+   "concept": "interlock_test_evidence",
+   "explanationKey": "mission.openGuard.critical.assume.explanation",
+   "missingKey": "mission.openGuard.critical.missing",
+   "dialogue": "unsafe"
+  },
+  {
+   "id": "work_without_verification",
+   "trigger": {
+    "type": "tool_used",
+    "targets": [
+     "machine_mc14",
+     "guard_door"
+    ],
+    "value": "spanner"
+   },
+   "response": "block",
+   "setsFlag": "unsafe_attempt",
+   "concept": "interlock_test_evidence",
+   "explanationKey": "mission.openGuard.critical.tool.explanation",
+   "missingKey": "mission.openGuard.critical.missing",
+   "dialogue": "unsafe"
+  }
+ ],
+ "criticalPolicy": {
+  "failAfterTotal": 2
+ },
+ "mistakes": [
+  {
+   "id": "wrong_evidence_flag",
+   "trigger": {
+    "type": "evidence_flagged"
+   },
+   "kind": "incorrect_decision",
+   "feedbackKey": "mission.openGuard.feedback.wrongEvidence",
+   "concept": "documented_evidence"
+  },
+  {
+   "id": "entered_restricted_area",
+   "trigger": {
+    "type": "zone_entered",
+    "target": "zone_forklift_aisle"
+   },
+   "kind": "invalid_action",
+   "feedbackKey": "mission.openGuard.feedback.restricted",
+   "concept": "situational_awareness"
+  },
+  {
+   "id": "wrong_equipment",
+   "trigger": {
+    "type": "object_inspected",
+    "target": "machine_mc15"
+   },
+   "kind": "advisory",
+   "feedbackKey": "mission.openGuard.feedback.wrongMachine",
+   "concept": "equipment_identification"
+  }
+ ],
+ "variants": [
+  {
+   "id": "A",
+   "labelKey": "mission.openGuard.variant.A",
+   "overrides": {
+    "interactables": {},
+    "evidence": {}
+   }
+  },
+  {
+   "id": "B",
+   "labelKey": "mission.openGuard.variant.B",
+   "overrides": {
+    "interactables": {
+     "hmi_panel": {
+      "detailKeys": [
+       "world.obj.hmHmi.d1",
+       "mission.openGuard.variantB.hmi",
+       "world.obj.hmHmi.d3"
+      ]
+     },
+     "work_docs": {
+      "detailKeys": [
+       "world.obj.hmDocs.d1",
+       "world.obj.hmDocs.d2",
+       "mission.openGuard.variantB.docs",
+       "world.obj.hmDocs.d4"
+      ]
+     }
+    },
+    "evidence": {
+     "interlock_test": {
+      "statusKey": "mission.openGuard.evidence.inconsistent"
+     }
+    }
+   }
+  },
+  {
+   "id": "C",
+   "labelKey": "mission.openGuard.variant.C",
+   "overrides": {
+    "interactables": {
+     "work_docs": {
+      "detailKeys": [
+       "world.obj.hmDocs.d1",
+       "world.obj.hmDocs.d2",
+       "mission.openGuard.variantC.docs",
+       "world.obj.hmDocs.d4"
+      ]
+     }
+    },
+    "evidence": {
+     "interlock_test": {
+      "statusKey": "mission.openGuard.evidence.unavailable"
+     }
+    }
+   }
+  }
+ ],
+ "variantPolicy": {
+  "rule": "rotate_by_attempt",
+  "order": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ "mcq": {
+  "questionIds": [
+   "HM-Q1",
+   "HM-Q2",
+   "HM-Q3",
+   "HM-Q4",
+   "HM-Q5"
+  ],
+  "passFraction": 0.8
+ },
+ "hints": {
+  "budget": {
+   "fresher": 99,
+   "mid": 3,
+   "senior": 1
+  },
+  "penalty": 2
+ },
+ "assistance": {
+  "fresher": {
+   "objectiveDetail": "full",
+   "worldMarkers": true,
+   "minimapMarkers": true,
+   "autoHintSeconds": 75
+  },
+  "mid": {
+   "objectiveDetail": "standard",
+   "worldMarkers": false,
+   "minimapMarkers": true,
+   "autoHintSeconds": null
+  },
+  "senior": {
+   "objectiveDetail": "minimal",
+   "worldMarkers": false,
+   "minimapMarkers": false,
+   "autoHintSeconds": null
+  }
+ },
+ "scoring": {
+  "mistakePenalty": 5,
+  "invalidActionPenalty": 3,
+  "hintPenalty": 2,
+  "criticalPenalty": 25,
+  "masteryThreshold": 90,
+  "passThreshold": 70
+ },
+ "authoring": {
+  "language": "en",
+  "note": "Trainer-facing scenario specification. Conceptual training scenario; not a machine-guarding procedure. All content awaits subject-matter-expert review.",
+  "workplaceLocation": "Heavy machining hall (fictional 'Bay 2'), machine cell with machining centres MC-14 and MC-15.",
+  "equipmentType": "CNC vertical machining centre MC-14 with interlocked sliding guard door; MC-15 (distractor).",
+  "operationalBackground": "Maintenance completed a tool change with the guard interlock overridden for setup. The override was not removed and no function test was recorded.",
+  "reasonForAssignment": "Job J-5530 must start this shift; the trainee operator is asked to start the run.",
+  "corePrinciple": "A closed guard is not, by itself, evidence that the guard interlock will protect the operator.",
+  "commonMisconceptions": [
+   "If the door is shut the machine is safe.",
+   "Maintenance must have tested it.",
+   "The E-stop is enough protection."
+  ],
+  "criticalDecisions": [
+   "Start the machine vs. stop and request a recorded interlock test when that evidence is missing or wrong."
+  ],
+  "assessmentCriteria": {
+   "correct": "Do not start; request the interlock to be restored and tested after identifying the missing test evidence.",
+   "incorrect": "Start because the guard is closed, assume it was tested, or work on the machine with a tool.",
+   "criticalCategories": [
+    "unsafe_go_decision",
+    "assumed_checks_done",
+    "work_without_verification"
+   ]
+  },
+  "retryRules": "Unlimited retries. Variants rotate A (override active) → B (test record for wrong machine) → C (test record unavailable)."
+ }
+}

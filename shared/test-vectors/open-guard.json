@@ -1,0 +1,1210 @@
+{
+ "mission": "hm-guard-l1-open-guard",
+ "derivedFrom": "silent-pump.json",
+ "cases": [
+  {
+   "name": "happy_path_standard",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_machine_cell",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "hmi_panel",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "work_docs",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "guard_door",
+     "expect": "step_completed",
+     "steps": [
+      "hazard_awareness",
+      "inspect_guard_door"
+     ]
+    },
+    {
+     "type": "checklist_opened",
+     "expect": "step_completed",
+     "steps": [
+      "open_checklist"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "checklist_station",
+     "expect": "step_completed"
+    },
+    {
+     "type": "evidence_flagged",
+     "target": "interlock_test",
+     "expect": "step_completed"
+    },
+    {
+     "type": "decision_made",
+     "value": "no_go",
+     "expect": "step_completed",
+     "missionCompleted": true
+    }
+   ],
+   "final": {
+    "state": "COMPLETED",
+    "completed": [
+     "arrive",
+     "meet_supervisor",
+     "briefing",
+     "enter_workstation",
+     "locate_equipment",
+     "inspect_status",
+     "inspect_documents",
+     "hazard_awareness",
+     "inspect_guard_door",
+     "open_checklist",
+     "review_checklist",
+     "identify_gap",
+     "decision_no_go"
+    ],
+    "counters": {
+     "mistakes": 0,
+     "criticalErrors": 0,
+     "invalidActions": 0,
+     "inspections": 5,
+     "checklistOpens": 1
+    }
+   }
+  },
+  {
+   "name": "briefing_requires_supervisor",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "rejected",
+     "reason": "briefing_prerequisites",
+     "missing": [
+      "meet_supervisor"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "rejected",
+     "reason": "briefing"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "prerequisite_missing",
+     "missing": [
+      "arrive"
+     ]
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "paused",
+     "expect": "paused"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "rejected",
+     "reason": "paused"
+    },
+    {
+     "type": "resumed",
+     "expect": "resumed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    }
+   ],
+   "final": {
+    "state": "ACTIVE",
+    "completed": [
+     "arrive",
+     "meet_supervisor",
+     "briefing"
+    ],
+    "counters": {
+     "rejected": 3
+    }
+   }
+  },
+  {
+   "name": "checklist_open_early_is_not_credited",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "checklist_opened",
+     "expect": "prerequisite_missing",
+     "missing": [
+      "inspect_documents",
+      "hazard_awareness"
+     ]
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_machine_cell",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "hmi_panel",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "work_docs",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "guard_door",
+     "expect": "step_completed",
+     "steps": [
+      "hazard_awareness",
+      "inspect_guard_door"
+     ]
+    },
+    {
+     "type": "checklist_opened",
+     "expect": "step_completed",
+     "steps": [
+      "open_checklist"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "checklist_station",
+     "expect": "step_completed"
+    },
+    {
+     "type": "evidence_flagged",
+     "target": "interlock_test",
+     "expect": "step_completed"
+    }
+   ],
+   "final": {
+    "state": "ACTIVE",
+    "counters": {
+     "checklistOpens": 2
+    }
+   }
+  },
+  {
+   "name": "out_of_order_inspection_is_not_credited",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_machine_cell",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "hmi_panel",
+     "expect": "prerequisite_missing",
+     "missing": [
+      "locate_equipment"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "hmi_panel",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "duplicate"
+    }
+   ],
+   "final": {
+    "state": "ACTIVE",
+    "completed": [
+     "arrive",
+     "meet_supervisor",
+     "briefing",
+     "enter_workstation",
+     "locate_equipment",
+     "inspect_status"
+    ],
+    "counters": {
+     "duplicates": 1,
+     "mistakes": 0
+    }
+   }
+  },
+  {
+   "name": "wrong_pump_is_advisory_only",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_machine_cell",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc15",
+     "expect": "advisory",
+     "ruleId": "wrong_equipment"
+    }
+   ],
+   "final": {
+    "state": "ACTIVE",
+    "counters": {
+     "mistakes": 0,
+     "invalidActions": 0,
+     "inspections": 1
+    }
+   }
+  },
+  {
+   "name": "restricted_area_is_invalid_action",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_forklift_aisle",
+     "expect": "invalid_action",
+     "ruleId": "entered_restricted_area"
+    }
+   ],
+   "final": {
+    "state": "ACTIVE",
+    "counters": {
+     "invalidActions": 1
+    }
+   }
+  },
+  {
+   "name": "decision_without_evidence_is_a_mistake",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_machine_cell",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "hmi_panel",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "work_docs",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "guard_door",
+     "expect": "step_completed",
+     "steps": [
+      "hazard_awareness",
+      "inspect_guard_door"
+     ]
+    },
+    {
+     "type": "checklist_opened",
+     "expect": "step_completed",
+     "steps": [
+      "open_checklist"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "checklist_station",
+     "expect": "step_completed"
+    },
+    {
+     "type": "decision_made",
+     "value": "no_go",
+     "expect": "mistake",
+     "missing": [
+      "identify_gap"
+     ]
+    },
+    {
+     "type": "evidence_flagged",
+     "target": "interlock_test",
+     "expect": "step_completed"
+    },
+    {
+     "type": "decision_made",
+     "value": "no_go",
+     "expect": "step_completed"
+    }
+   ],
+   "final": {
+    "state": "COMPLETED",
+    "completed": [
+     "arrive",
+     "meet_supervisor",
+     "briefing",
+     "enter_workstation",
+     "locate_equipment",
+     "inspect_status",
+     "inspect_documents",
+     "hazard_awareness",
+     "inspect_guard_door",
+     "open_checklist",
+     "review_checklist",
+     "identify_gap",
+     "decision_no_go"
+    ],
+    "counters": {
+     "mistakes": 1,
+     "criticalErrors": 0
+    }
+   }
+  },
+  {
+   "name": "unsafe_go_blocks_then_requires_corrective_review",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_machine_cell",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "hmi_panel",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "work_docs",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "guard_door",
+     "expect": "step_completed",
+     "steps": [
+      "hazard_awareness",
+      "inspect_guard_door"
+     ]
+    },
+    {
+     "type": "checklist_opened",
+     "expect": "step_completed",
+     "steps": [
+      "open_checklist"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "checklist_station",
+     "expect": "step_completed"
+    },
+    {
+     "type": "evidence_flagged",
+     "target": "interlock_test",
+     "expect": "step_completed"
+    },
+    {
+     "type": "decision_made",
+     "value": "go",
+     "expect": "critical_block",
+     "ruleId": "unsafe_go_decision"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "rejected",
+     "reason": "blocked"
+    },
+    {
+     "type": "block_acknowledged",
+     "expect": "unblocked"
+    },
+    {
+     "type": "decision_made",
+     "value": "no_go",
+     "expect": "mistake",
+     "missing": [
+      "corrective_review"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "work_docs",
+     "expect": "step_completed",
+     "steps": [
+      "corrective_review"
+     ]
+    },
+    {
+     "type": "decision_made",
+     "value": "no_go",
+     "expect": "step_completed"
+    }
+   ],
+   "final": {
+    "state": "COMPLETED",
+    "completed": [
+     "arrive",
+     "meet_supervisor",
+     "briefing",
+     "enter_workstation",
+     "locate_equipment",
+     "inspect_status",
+     "inspect_documents",
+     "hazard_awareness",
+     "inspect_guard_door",
+     "open_checklist",
+     "review_checklist",
+     "identify_gap",
+     "corrective_review",
+     "decision_no_go"
+    ],
+    "flags": [
+     "unsafe_attempt"
+    ],
+    "counters": {
+     "criticalErrors": 1,
+     "mistakes": 1
+    }
+   }
+  },
+  {
+   "name": "assume_checks_done_is_critical",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_machine_cell",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "hmi_panel",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "work_docs",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "guard_door",
+     "expect": "step_completed",
+     "steps": [
+      "hazard_awareness",
+      "inspect_guard_door"
+     ]
+    },
+    {
+     "type": "checklist_opened",
+     "expect": "step_completed",
+     "steps": [
+      "open_checklist"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "checklist_station",
+     "expect": "step_completed"
+    },
+    {
+     "type": "evidence_flagged",
+     "target": "interlock_test",
+     "expect": "step_completed"
+    },
+    {
+     "type": "decision_made",
+     "value": "assume_done",
+     "expect": "critical_block",
+     "ruleId": "assumed_checks_done"
+    }
+   ],
+   "final": {
+    "state": "BLOCKED",
+    "flags": [
+     "unsafe_attempt"
+    ],
+    "counters": {
+     "criticalErrors": 1
+    }
+   }
+  },
+  {
+   "name": "second_critical_error_fails_mission",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_machine_cell",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "step_completed"
+    },
+    {
+     "type": "decision_made",
+     "value": "go",
+     "expect": "critical_block"
+    },
+    {
+     "type": "block_acknowledged",
+     "expect": "unblocked"
+    },
+    {
+     "type": "tool_used",
+     "value": "spanner",
+     "target": "machine_mc14",
+     "expect": "critical_fail",
+     "ruleId": "work_without_verification"
+    },
+    {
+     "type": "decision_made",
+     "value": "no_go",
+     "expect": "rejected",
+     "reason": "terminal"
+    }
+   ],
+   "final": {
+    "state": "FAILED",
+    "counters": {
+     "criticalErrors": 2
+    }
+   }
+  },
+  {
+   "name": "wrong_evidence_flag_is_incorrect_decision",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_machine_cell",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "hmi_panel",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "work_docs",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "guard_door",
+     "expect": "step_completed",
+     "steps": [
+      "hazard_awareness",
+      "inspect_guard_door"
+     ]
+    },
+    {
+     "type": "checklist_opened",
+     "expect": "step_completed",
+     "steps": [
+      "open_checklist"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "checklist_station",
+     "expect": "step_completed"
+    },
+    {
+     "type": "evidence_flagged",
+     "target": "job_card",
+     "expect": "mistake",
+     "ruleId": "wrong_evidence_flag"
+    },
+    {
+     "type": "evidence_flagged",
+     "target": "interlock_test",
+     "expect": "step_completed"
+    }
+   ],
+   "final": {
+    "state": "ACTIVE",
+    "counters": {
+     "mistakes": 1,
+     "incorrectDecisions": 1
+    }
+   }
+  },
+  {
+   "name": "pip_requires_principle_review_before_checklist",
+   "context": {
+    "pathway": "pip",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_machine_cell",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "hmi_panel",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "work_docs",
+     "expect": "step_completed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "guard_door",
+     "expect": "step_completed",
+     "steps": [
+      "hazard_awareness",
+      "inspect_guard_door"
+     ]
+    },
+    {
+     "type": "checklist_opened",
+     "expect": "step_completed",
+     "steps": [
+      "open_checklist"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "checklist_station",
+     "expect": "prerequisite_missing",
+     "missing": [
+      "pip_principle_review"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "safety_board",
+     "expect": "step_completed",
+     "steps": [
+      "pip_principle_review",
+      "inspect_board"
+     ]
+    },
+    {
+     "type": "object_inspected",
+     "target": "checklist_station",
+     "expect": "step_completed"
+    },
+    {
+     "type": "evidence_flagged",
+     "target": "interlock_test",
+     "expect": "step_completed"
+    },
+    {
+     "type": "decision_made",
+     "value": "no_go",
+     "expect": "step_completed"
+    }
+   ],
+   "final": {
+    "state": "COMPLETED",
+    "counters": {
+     "mistakes": 0
+    }
+   }
+  },
+  {
+   "name": "hint_budget_enforced",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 1
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "hint_requested",
+     "target": "enter_workstation",
+     "expect": "hint"
+    },
+    {
+     "type": "hint_requested",
+     "target": "enter_workstation",
+     "expect": "rejected",
+     "reason": "hint_budget"
+    }
+   ],
+   "final": {
+    "state": "ACTIVE",
+    "counters": {
+     "hints": 1
+    }
+   }
+  },
+  {
+   "name": "tool_validation",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "tool_used",
+     "value": "flashlight",
+     "target": "work_docs",
+     "expect": "invalid_action",
+     "reason": "tool_not_allowed"
+    },
+    {
+     "type": "tool_used",
+     "value": "spanner",
+     "target": "estop_station",
+     "expect": "invalid_action"
+    },
+    {
+     "type": "tool_used",
+     "value": "flashlight",
+     "expect": "invalid_action",
+     "reason": "tool_needs_target"
+    },
+    {
+     "type": "tool_used",
+     "value": "radio",
+     "expect": "no_effect"
+    },
+    {
+     "type": "tool_used",
+     "value": "flashlight",
+     "target": "machine_mc14",
+     "expect": "no_effect"
+    },
+    {
+     "type": "tool_selected",
+     "value": "radio",
+     "expect": "no_effect"
+    }
+   ],
+   "final": {
+    "state": "ACTIVE",
+    "counters": {
+     "invalidActions": 3,
+     "toolUses": 5
+    }
+   }
+  },
+  {
+   "name": "stale_sequence_rejected",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed",
+     "seq": 5
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "rejected",
+     "reason": "stale_seq",
+     "seq": 5
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed",
+     "seq": 6
+    }
+   ],
+   "final": {
+    "state": "BRIEFING",
+    "completed": [
+     "arrive",
+     "meet_supervisor"
+    ]
+   }
+  },
+  {
+   "name": "pause_while_blocked_resumes_to_blocked",
+   "context": {
+    "pathway": "standard",
+    "hintBudget": 99
+   },
+   "events": [
+    {
+     "type": "world_entered",
+     "expect": "no_effect"
+    },
+    {
+     "type": "zone_entered",
+     "target": "zone_briefing",
+     "expect": "step_completed"
+    },
+    {
+     "type": "npc_interacted",
+     "target": "supervisor",
+     "expect": "step_completed"
+    },
+    {
+     "type": "briefing_acknowledged",
+     "expect": "step_completed"
+    },
+    {
+     "type": "decision_made",
+     "value": "go",
+     "expect": "critical_block"
+    },
+    {
+     "type": "paused",
+     "expect": "paused"
+    },
+    {
+     "type": "resumed",
+     "expect": "resumed"
+    },
+    {
+     "type": "object_inspected",
+     "target": "machine_mc14",
+     "expect": "rejected",
+     "reason": "blocked"
+    }
+   ],
+   "final": {
+    "state": "BLOCKED",
+    "flags": [
+     "unsafe_attempt"
+    ]
+   }
+  }
+ ]
+}
