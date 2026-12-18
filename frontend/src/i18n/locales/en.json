@@ -1,0 +1,1794 @@
+{
+  "app": {
+    "name": "OpenIndustri-AI",
+    "subtitle": "Industrial Safety Simulation and Training Platform",
+    "tagline": "Industry 5.0 · Human-centric immersive workforce training",
+    "loading": "Loading…",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "saved": "Saved",
+    "confirm": "Confirm",
+    "retry": "Try again",
+    "devAccount": "Development account",
+    "disclaimer": "Training simulation only. Game scores are not a professional competency certification.",
+    "conceptualNotice": "This environment is a conceptual simulation, not a validated engineering digital twin.",
+    "skipToContent": "Skip to content"
+  },
+  "error": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Cannot reach the local training server. Check that the backend is running.",
+    "INVALID_CREDENTIALS": "Incorrect username or password.",
+    "NOT_ADMIN": "This account does not have administrator access.",
+    "USE_ADMIN_PORTAL": "Administrator accounts must sign in through Admin Login.",
+    "TOO_MANY_ATTEMPTS": "Too many failed sign-in attempts. Please wait a minute and try again.",
+    "SESSION_EXPIRED": "Your session has expired. Please sign in again.",
+    "NOT_AUTHENTICATED": "Please sign in to continue.",
+    "USERNAME_TAKEN": "That username is already registered.",
+    "VALIDATION_ERROR": "Some fields are invalid. Please check and try again.",
+    "PROFILE_INCOMPLETE": "Complete your industry, designation and experience first.",
+    "MISSION_LOCKED": "This mission is not available for your profile yet.",
+    "MISSION_NOT_FOUND": "That mission could not be found.",
+    "SESSION_NOT_FOUND": "That training session could not be found.",
+    "SESSION_STALE": "This mission was updated since your session started. Please start it again.",
+    "SESSION_RESTORE_EXPIRED": "That session is too old to restore. Please start the mission again.",
+    "SESSION_TERMINAL": "This session has already ended.",
+    "INVALID_DESIGNATION": "That designation is not available for the selected industry.",
+    "ADMIN_REQUIRED": "Administrator access is required.",
+    "emptyFields": "Please enter both username and password.",
+    "passwordRule": "Password must be at least 8 characters and include a letter and a number.",
+    "usernameRule": "Username must be 3–32 characters: letters, numbers, dot, dash or underscore.",
+    "OVERRIDE_NOTE_REQUIRED": "Write a justification of at least 15 characters to override the recommendation.",
+    "OVERRIDE_VERDICT_REQUIRED": "Choose a different final decision to override the recommendation.",
+    "ASSESSMENT_ALREADY_REVIEWED": "This assessment has already been signed off.",
+    "ASSESSMENT_SUPERSEDED": "A newer assessment exists. Refresh and review that one.",
+    "ASSESSMENT_NOT_FOUND": "That readiness assessment was not found.",
+    "TRAINEE_NOT_FOUND": "That trainee was not found."
+  },
+  "welcome": {
+    "traineeLogin": "Trainee Login",
+    "adminLogin": "Admin Login",
+    "instructions": "Instructions",
+    "settings": "Settings",
+    "about": "About",
+    "version": "Initial version 0.1"
+  },
+  "auth": {
+    "titleTrainee": "Trainee sign in",
+    "titleAdmin": "Administrator sign in",
+    "titleRegister": "Create trainee account",
+    "username": "Username",
+    "password": "Password",
+    "displayName": "Display name",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "register": "Create account",
+    "needAccount": "New trainee? Create an account",
+    "haveAccount": "Already registered? Sign in",
+    "adminNote": "Administrator access is granted only to accounts that have the administrator role on the server.",
+    "devHint": "Local development accounts: trainee.dev / Trainee#2026 · admin.dev / Admin#2026",
+    "loggedOut": "You have been signed out."
+  },
+  "menu": {
+    "greeting": "Welcome, {{name}}",
+    "start": "Start Simulation",
+    "continue": "Continue Training",
+    "continueNone": "No training session in progress",
+    "continueDesc": "Resume {{mission}}",
+    "instructions": "Instructions",
+    "progress": "My Progress",
+    "profile": "Profile",
+    "settings": "Settings",
+    "logout": "Logout",
+    "admin": "Trainee Results",
+    "setupNeeded": "Complete your training profile to start simulations.",
+    "openSessionTitle": "Session in progress",
+    "openSessionBody": "You already have an unfinished session. Continue it, or abandon it and start again?",
+    "abandonAndStart": "Abandon and start new"
+  },
+  "setup": {
+    "stepIndustry": "Industry",
+    "stepDesignation": "Designation",
+    "stepExperience": "Experience",
+    "industryTitle": "Select your industry",
+    "designationTitle": "Select your designation",
+    "designationFor": "Designations available in {{industry}}",
+    "experienceTitle": "Experience and training pathway",
+    "experienceLabel": "Experience level",
+    "pathwayLabel": "Training pathway",
+    "guidanceNote": "Experience changes the amount of guidance you receive. Mandatory safety requirements are identical for everyone.",
+    "finish": "Save profile",
+    "designationReset": "Your previous designation does not exist in this industry and was cleared.",
+    "preview": "3D preview"
+  },
+  "industry": {
+    "oil_gas": {
+      "name": "Oil & Gas / Petrochemicals",
+      "desc": "Process plants, pumps, pipelines, storage and maintenance operations."
+    },
+    "heavy_mfg": {
+      "name": "Heavy Manufacturing",
+      "desc": "Machining, production lines, lifting, guarding and plant maintenance."
+    },
+    "construction": {
+      "name": "Construction",
+      "desc": "Sites, scaffolds, excavations, cranes, welding and temporary power."
+    }
+  },
+  "designation": {
+    "og_mech_maint": "Mechanical Maintenance Technician",
+    "og_elec_maint": "Electrical Maintenance Technician",
+    "og_instrument": "Instrumentation Technician",
+    "og_field_operator": "Field Process Operator",
+    "og_pipeline": "Pipeline Technician",
+    "og_hse": "HSE Technician",
+    "hm_cnc_operator": "CNC Machine Operator",
+    "hm_production_operator": "Production Operator",
+    "hm_mech_maint": "Mechanical Maintenance Technician",
+    "hm_elec_maint": "Electrical Maintenance Technician",
+    "hm_quality_inspector": "Quality Inspection Technician",
+    "hm_safety_tech": "Industrial Safety Technician",
+    "cn_site_tech": "Site Technician",
+    "cn_scaffolding": "Scaffolding Technician",
+    "cn_welding": "Welding Technician",
+    "cn_crane_rigging": "Crane/Rigging Operator",
+    "cn_electrical": "Electrical Technician",
+    "cn_site_safety": "Site Safety Technician"
+  },
+  "category": {
+    "og_hazard_recognition": "Hazard Recognition",
+    "og_ppe": "PPE Awareness",
+    "og_permit_to_work": "Permit to Work",
+    "og_loto": "Lockout/Tagout Awareness",
+    "og_confined_space": "Confined Space Awareness",
+    "og_hot_work": "Hot Work Safety",
+    "og_chemical_spill": "Chemical Spill Recognition",
+    "og_fire_hazard": "Fire Hazard Awareness",
+    "og_electrical": "Electrical Safety",
+    "og_pipeline": "Pipeline Safety Awareness",
+    "og_equipment_inspection": "Equipment Inspection Awareness",
+    "og_emergency_response": "Emergency Response Decisions",
+    "hm_machine_guarding": "Machine Guarding",
+    "hm_cnc_safety": "CNC Safety",
+    "hm_electrical": "Electrical Safety",
+    "hm_loto": "Lockout/Tagout Awareness",
+    "hm_lifting_rigging": "Lifting and Rigging",
+    "hm_fire_safety": "Fire Safety",
+    "hm_ppe": "PPE Awareness",
+    "hm_forklift_pedestrian": "Forklift and Pedestrian Safety",
+    "hm_material_handling": "Material Handling",
+    "hm_maintenance_safety": "Maintenance Safety",
+    "cn_working_at_heights": "Working at Heights",
+    "cn_scaffolding": "Scaffolding Safety",
+    "cn_excavation": "Excavation Hazard Recognition",
+    "cn_crane_rigging": "Crane and Rigging Safety",
+    "cn_electrical": "Electrical Safety",
+    "cn_welding": "Welding Safety",
+    "cn_ppe": "PPE Awareness",
+    "cn_confined_space": "Confined Space Awareness",
+    "cn_falling_objects": "Falling Object Prevention",
+    "cn_emergency_response": "Emergency Response"
+  },
+  "level": {
+    "1": {
+      "name": "Level 1 — Orientation",
+      "short": "Orientation"
+    },
+    "2": {
+      "name": "Level 2 — Guided Practice",
+      "short": "Guided Practice"
+    },
+    "3": {
+      "name": "Level 3 — Independent Application",
+      "short": "Independent Application"
+    },
+    "4": {
+      "name": "Level 4 — Abnormal Conditions",
+      "short": "Abnormal Conditions"
+    },
+    "5": {
+      "name": "Level 5 — Competency Challenge",
+      "short": "Competency Challenge"
+    }
+  },
+  "experience": {
+    "fresher": {
+      "name": "Fresher",
+      "desc": "Visible instructions, clear objective markers and additional hints."
+    },
+    "mid": {
+      "name": "Mid Experience",
+      "desc": "Standard objectives with reduced hints."
+    },
+    "senior": {
+      "name": "Senior",
+      "desc": "Fewer prompts and independent decision-making."
+    }
+  },
+  "pathway": {
+    "standard": {
+      "name": "Standard",
+      "desc": "Regular training progression."
+    },
+    "pip": {
+      "name": "PIP / Remediation",
+      "desc": "Revisits concepts missed in earlier sessions with additional corrective practice. Not an experience band."
+    }
+  },
+  "missions": {
+    "title": "Mission selection",
+    "subtitle": "{{designation}} · {{industry}}",
+    "status": {
+      "available": "Available",
+      "locked": "Locked",
+      "upcoming": "Upcoming"
+    },
+    "upcomingNote": "Content in development — not yet playable.",
+    "lockedReason": {
+      "previous_level": "Pass the previous level to unlock.",
+      "prerequisite_mission": "Complete the prerequisite mission first.",
+      "designation_ineligible": "Not available for your designation."
+    },
+    "attempts": "Attempts: {{count}}",
+    "best": "Best: {{score}} ({{outcome}})",
+    "play": "Start mission",
+    "playableCount": "{{count}} playable mission(s) for your role",
+    "changeProfile": "Change role"
+  },
+  "briefing": {
+    "title": "Mission briefing",
+    "objectives": "Learning objectives",
+    "focus": "Concepts to revisit (from your previous sessions)",
+    "acknowledge": "Acknowledge briefing and begin",
+    "controls": "Click the view to capture the mouse. WASD to move, mouse to look, E to interact.",
+    "tag": "Work assignment",
+    "assignment": "Assignment",
+    "equipment": "Equipment",
+    "objective": "Your objective",
+    "information": "Available information",
+    "trainingOnly": "Training-only scenario.",
+    "checklistUnlock": "Your handheld checklist (C) is now active."
+  },
+  "hud": {
+    "mission": "Mission",
+    "objective": "Objective",
+    "progress": "Tasks {{done}} / {{total}}",
+    "noObjective": "All objectives complete",
+    "minimalObjective": "Decide whether the maintenance task can safely proceed.",
+    "timer": "Active time",
+    "help": "Hint (H)",
+    "hintsLeft": "{{count}} left",
+    "hintsNone": "No hints available",
+    "checklistKey": "Checklist",
+    "toolboxKey": "Toolbox",
+    "guide": "WASD move · Mouse look · E interact · C checklist · T toolbox · M map · I instructions · H hint · Esc pause",
+    "clickToPlay": "Click to look around",
+    "fps": "{{fps}} FPS",
+    "selectedTool": "Tool: {{tool}}",
+    "noTool": "Hands free",
+    "state": {
+      "NOT_STARTED": "Not started",
+      "BRIEFING": "Briefing",
+      "ACTIVE": "Active",
+      "PAUSED": "Paused",
+      "BLOCKED": "Stopped — safety review",
+      "COMPLETED": "Completed",
+      "FAILED": "Failed",
+      "ASSESSED": "Assessed"
+    },
+    "syncing": "Syncing…",
+    "offline": "Server unreachable — progress will sync when it returns",
+    "minimap": "Minimap",
+    "north": "N",
+    "envIndicators": "Environment (simulated)",
+    "learning": "Concepts practised {{done}} / {{total}}"
+  },
+  "prompt": {
+    "action": "[E] {{action}} {{name}}",
+    "tooFar": "Move closer to {{name}}",
+    "useTool": "[E] Use {{tool}} on {{name}}",
+    "talk": "[E] Talk to {{name}}"
+  },
+  "world": {
+    "prompt": {
+      "inspect": "Inspect",
+      "read": "Read",
+      "review": "Review"
+    },
+    "zone": {
+      "pumpWorkstation": "Pump workstation P-101",
+      "briefing": "Briefing area",
+      "restricted": "Restricted process area",
+      "scaffoldBay": "Scaffold work area SC-07",
+      "craneExclusion": "Crane lifting exclusion zone",
+      "machineCell": "Machine cell MC-14",
+      "forkliftAisle": "Forklift aisle"
+    },
+    "obj": {
+      "pump": {
+        "name": "Centrifugal pump P-101",
+        "d1": "The pump shaft is not turning and there is no running noise.",
+        "d2": "Suction and discharge valves appear open from where you stand.",
+        "d3": "Equipment that is not running has not necessarily been made safe for maintenance."
+      },
+      "motor": {
+        "name": "Electric motor M-101",
+        "d1": "Motor is silent. The cooling fan is not turning.",
+        "d2": "The motor could be started remotely unless its energy sources are verified isolated."
+      },
+      "statusPanel": {
+        "name": "Equipment status panel",
+        "d1": "P-101 RUN STATUS: STOPPED",
+        "d2": "ISOLATION STATUS: NOT CONFIRMED",
+        "d3": "Note: a stopped indication shows the operating state only."
+      },
+      "beacon": {
+        "name": "Amber warning indicator",
+        "d1": "Amber lamp lit: \"Isolation verification pending\".",
+        "d2": "Indicators help, but they do not replace documented verification."
+      },
+      "safetyBoard": {
+        "name": "Safety information board",
+        "d1": "Training principle: stopped is not the same as safe.",
+        "d2": "Before maintenance, verification evidence must be complete and documented.",
+        "d3": "If evidence is missing — stop, do not proceed, and report it."
+      },
+      "workDocs": {
+        "name": "Work documentation",
+        "d1": "Work order WO-2291: replace P-101 mechanical seal.",
+        "d2": "Shift handover note: \"P-101 stopped by operations at 06:40.\"",
+        "d3": "Energy isolation verification record: signature field is EMPTY.",
+        "d4": "Work permit: awaiting completion of verification evidence."
+      },
+      "checklistStation": {
+        "name": "Pre-maintenance checklist station",
+        "d1": "Compare each evidence item with the documents, flag anything incomplete, then record your decision."
+      },
+      "cabinet": {
+        "name": "Motor control cabinet MCC-3",
+        "d1": "Panel door closed. No isolation lock or tag is visible on the P-101 feeder.",
+        "d2": "Training scenario: verification of isolation is not recorded here."
+      },
+      "localControl": {
+        "name": "Local control station",
+        "d1": "Selector at REMOTE. Stop push-button is not latched.",
+        "d2": "A control-station stop is not the same as a verified isolation."
+      },
+      "pump2": {
+        "name": "Standby pump P-102",
+        "d1": "Tag P-102 — this is the standby pump, not the one on your work order.",
+        "d2": "Always confirm the equipment tag matches the task."
+      },
+      "cnScaffold07": {
+        "name": "Scaffold SC-07",
+        "d1": "Tube-and-fitting scaffold, 3 lifts, against the Block B east face.",
+        "d2": "Boards and ladder in place. From the ground it looks complete.",
+        "d3": "Used by the night crew to land materials at Level 2."
+      },
+      "cnScaffold06": {
+        "name": "Mobile tower SC-06",
+        "d1": "Mobile scaffold tower used for ceiling work. Not part of your task.",
+        "d2": "ID plate: SC-06."
+      },
+      "cnTag": {
+        "name": "Scaffold tag holder",
+        "d1": "Tag holder at the SC-07 ladder access.",
+        "d2": "Insert: NO TAG IN HOLDER.",
+        "d3": "Training convention: green = inspected and safe to use; red or none = do not use."
+      },
+      "cnGuardrail": {
+        "name": "Open guardrail section",
+        "d1": "Lift 2, east end: top guardrail and toe board removed.",
+        "d2": "A loading gap was left open after last night's delivery."
+      },
+      "cnBarricade": {
+        "name": "Barricade at the scaffold base",
+        "d1": "Falling-object zone below the scaffold. One barrier has been pushed aside.",
+        "d2": "Loose boards and tube clips are stacked at lift 2."
+      },
+      "cnLadder": {
+        "name": "Ladder access gate",
+        "d1": "Ladder access gate is closed but not locked.",
+        "d2": "The hook for a 'Scaffold incomplete' sign is empty."
+      },
+      "cnHarness": {
+        "name": "Harness & lanyard rack",
+        "d1": "Your harness and lanyard are on the rack. Your pre-use check is recorded.",
+        "d2": "A harness protects you — it does not make an uninspected scaffold safe."
+      },
+      "cnSafetyBoard": {
+        "name": "Site safety board",
+        "d1": "Never use a scaffold unless it is tagged as inspected and safe.",
+        "d2": "Any change to a scaffold needs re-inspection before use.",
+        "d3": "If in doubt — stop and ask."
+      },
+      "cnDocs": {
+        "name": "Scaffold register & permit",
+        "d1": "Work-at-height permit WAH-118: install cable-tray brackets, Level 2 east, from SC-07.",
+        "d2": "Toolbox talk 07:30 — attended, signed.",
+        "d3": "Scaffold register SC-07: today's inspection entry is BLANK. Night note: 'Guardrail removed at lift 2 for loading.'",
+        "d4": "Permit condition: the scaffold must be tagged safe before access."
+      },
+      "cnStation": {
+        "name": "Pre-access checklist board",
+        "d1": "Compare each evidence item with the tag and register, flag anything incomplete, then record your access decision."
+      },
+      "hmMc14": {
+        "name": "Machining centre MC-14",
+        "d1": "CNC vertical machining centre with an interlocked sliding guard door.",
+        "d2": "Spindle stopped. New tooling fitted this morning.",
+        "d3": "Guard door closed. Chips cleaned from the table."
+      },
+      "hmMc15": {
+        "name": "Machining centre MC-15",
+        "d1": "Second machining centre in the cell. Not part of your job.",
+        "d2": "ID plate: MC-15."
+      },
+      "hmHmi": {
+        "name": "MC-14 HMI screen",
+        "d1": "MODE: READY · GUARD DOOR: CLOSED",
+        "d2": "INTERLOCK: MAINTENANCE OVERRIDE ACTIVE",
+        "d3": "Note: 'guard closed' shows the door position only."
+      },
+      "hmLightTower": {
+        "name": "Amber stack light",
+        "d1": "Flashing amber on top of MC-14.",
+        "d2": "Training convention: amber = machine not in a normal, verified state."
+      },
+      "hmGuardDoor": {
+        "name": "Guard door & interlock switch",
+        "d1": "Sliding guard door is closed.",
+        "d2": "A maintenance override key is still inserted in the interlock switch."
+      },
+      "hmEstop": {
+        "name": "E-stop & mode selector station",
+        "d1": "Emergency stop released. Mode selector in AUTO.",
+        "d2": "An E-stop stops the machine — it is not a substitute for a working guard."
+      },
+      "hmForklift": {
+        "name": "Forklift crossing",
+        "d1": "The forklift aisle runs right past the cell entrance.",
+        "d2": "Pedestrians stay on the green walkway and cross only at marked points."
+      },
+      "hmSafetyBoard": {
+        "name": "Machine safety board",
+        "d1": "Never run a machine with a guard open, missing or bypassed.",
+        "d2": "After maintenance, interlocks must be tested and recorded before production.",
+        "d3": "If in doubt — don't start. Ask."
+      },
+      "hmDocs": {
+        "name": "Job pack",
+        "d1": "Job card J-5530: mounting brackets, 240 pcs, machine MC-14.",
+        "d2": "Maintenance handover: \"Tool change done. Guard interlock overridden for setup.\"",
+        "d3": "Guard interlock function test: signature field is EMPTY.",
+        "d4": "Setup sheet and first-off part: approved by quality."
+      },
+      "hmStation": {
+        "name": "Pre-start checklist board",
+        "d1": "Compare each evidence item with the job pack, flag anything incomplete, then record your start decision."
+      }
+    },
+    "label": {
+      "briefingPoint": "BRIEFING POINT",
+      "gate": "UNIT 3 · PETROCHEMICAL PROCESSING · TRAINING AREA",
+      "safetyOffice": "SAFETY OFFICE",
+      "noticeBoard": "Maintenance notices",
+      "controlRoom": "CONTROL ROOM",
+      "workshop": "MAINTENANCE WORKSHOP",
+      "permitDesk": "PERMIT & DOCUMENTS DESK",
+      "cnGate": "BLOCK B · BUILDING CONSTRUCTION · TRAINING SITE",
+      "cnSiteOffice": "SITE OFFICE",
+      "cnStores": "SITE STORES",
+      "cnDocsDesk": "PERMITS & SCAFFOLD REGISTER",
+      "cnBlock": "BLOCK B",
+      "cnTagBoard": "SCAFFOLD TAG",
+      "cnNoTag": "NO TAG",
+      "hmGate": "BAY 2 · HEAVY MACHINING HALL · TRAINING AREA",
+      "hmShiftOffice": "SHIFT OFFICE",
+      "hmToolRoom": "TOOL ROOM",
+      "hmDocsDesk": "JOB PACKS & SIGN-OFFS",
+      "hmInterlock": "INTERLOCK",
+      "hmOverride": "OVERRIDE",
+      "hmReady": "READY",
+      "cnTagSafe": "SAFE TO USE",
+      "cnTagOld": "3 days ago"
+    },
+    "sign": {
+      "ppe": "Safety helmet, glasses & shoes required",
+      "trainingArea": "Training simulation area",
+      "rotating": "Danger: rotating equipment",
+      "authorisedOnly": "Authorised personnel only",
+      "highVoltage": "High voltage",
+      "cnPpe": "Helmet, boots & hi-vis required",
+      "cnFalling": "Danger: falling objects",
+      "cnSuspended": "Danger: suspended loads",
+      "cnHeights": "Work at height in progress",
+      "hmPpe": "Safety glasses & shoes required",
+      "hmMoving": "Danger: moving parts",
+      "hmForklift": "Forklifts operating",
+      "hmGuards": "Keep guards closed"
+    },
+    "notice": {
+      "1": "All maintenance needs authorisation before work starts.",
+      "2": "Report missing or unclear documents to your supervisor.",
+      "3": "Stop and ask if anything is not as expected.",
+      "cn1": "Scaffolds may be used only when tagged safe.",
+      "cn2": "Report damaged or altered scaffolds immediately.",
+      "cn3": "Keep out of crane exclusion zones.",
+      "hm1": "No guard, no start.",
+      "hm2": "Report damaged or bypassed guards immediately.",
+      "hm3": "Stay on the green walkways."
+    },
+    "panel": {
+      "run": "RUN STATUS: STOPPED",
+      "isolation": "ISOLATION: NOT CONFIRMED",
+      "trainingOnly": "Training display — no live data",
+      "hmMode": "MODE: READY",
+      "hmGuard": "GUARD: CLOSED",
+      "hmInterlock": "INTERLOCK: OVERRIDE",
+      "hmInterlockOk": "INTERLOCK: OK"
+    }
+  },
+  "checklist": {
+    "title": "Handheld checklist",
+    "device": "Training device · read-only",
+    "notice": "Items tick automatically from your verified actions. They cannot be ticked manually.",
+    "completed": "Completed",
+    "pending": "Pending",
+    "locked": "Waiting on earlier steps",
+    "instructions": "Instructions",
+    "close": "Close (C)",
+    "optional": "Additional observations"
+  },
+  "station": {
+    "title": "Pre-maintenance checklist station",
+    "evidence": "Verification evidence",
+    "flag": "Flag as incomplete",
+    "flagged": "Flagged",
+    "decisionTitle": "Can the maintenance task proceed?",
+    "decisionLocked": "Review and flag the evidence before deciding.",
+    "close": "Close",
+    "tag": "Decision point",
+    "trainingRule": "Evaluated with a deterministic, provisional training rule (no AI)."
+  },
+  "toolbox": {
+    "title": "Toolbox",
+    "notice": "Simulated training tools — these are gameplay items, not real-world operating instructions.",
+    "select": "Select",
+    "selected": "Selected",
+    "putAway": "Put away tool",
+    "useHint": "Look at a target and press E to use the selected tool. Press 1–3 to switch quickly.",
+    "radioMessage": "Control room (simulated): \"Isolation verification for P-101 has not been received.\"",
+    "flashlightMessage": "Flashlight: you see no rotation, no leaks and no lock or tag on the equipment.",
+    "invalid": "{{tool}} cannot be used on {{target}}.",
+    "needsTarget": "Look at equipment to use {{tool}}."
+  },
+  "tool": {
+    "flashlight": {
+      "name": "Inspection flashlight",
+      "desc": "Look closely at equipment details."
+    },
+    "spanner": {
+      "name": "Spanner",
+      "desc": "Maintenance tool. Using it starts physical work on equipment."
+    },
+    "radio": {
+      "name": "Two-way radio",
+      "desc": "Contact the simulated control room."
+    }
+  },
+  "pause": {
+    "title": "Paused",
+    "resume": "Resume",
+    "restart": "Restart mission",
+    "instructions": "Instructions",
+    "settings": "Settings",
+    "exit": "Exit to main menu",
+    "confirmRestart": "Restart this mission? The current attempt will be recorded as abandoned.",
+    "confirmExit": "Exit to the main menu? You can continue this session later from Continue Training."
+  },
+  "block": {
+    "title": "Unsafe action stopped",
+    "missingTitle": "Missing prerequisite",
+    "acknowledge": "I understand — return to the task",
+    "failedTitle": "Mission stopped",
+    "failedBody": "A repeated critical safety error ended this attempt.",
+    "tag": "Safety stop",
+    "conceptual": "This is a conceptual teaching scenario. No real equipment outcome is shown."
+  },
+  "feedback": {
+    "prerequisite": "Not yet: first {{step}}.",
+    "duplicate": "Already recorded.",
+    "stepDone": "Objective complete: {{step}}",
+    "hintPrefix": "Hint:",
+    "missionComplete": "Mission complete — preparing your results…",
+    "invalidAction": "Action not allowed here.",
+    "noHints": "No hints remaining for your experience level."
+  },
+  "results": {
+    "title": "Mission results",
+    "outcome": {
+      "mastery": "Mastery",
+      "pass": "Passed",
+      "needs_practice": "Needs practice",
+      "critical_error": "Completed with a critical safety error",
+      "not_passed": "Not passed",
+      "abandoned": "Abandoned"
+    },
+    "status": "Completion status",
+    "totalTime": "Total time",
+    "activeTime": "Active gameplay time",
+    "objectives": "Objectives completed",
+    "mistakes": "Mistakes",
+    "invalidActions": "Invalid actions",
+    "critical": "Critical errors",
+    "hints": "Hints used",
+    "score": "Final score",
+    "retries": "Attempt number",
+    "missed": "Concepts to review",
+    "criticalNote": "A critical safety error prevents a mastery result regardless of points.",
+    "retry": "Retry mission",
+    "back": "Back to mission selection",
+    "debrief": "Debrief",
+    "notReady": "Results are not available yet.",
+    "evidence": "Evidence inspected",
+    "decisionOutcome": "Decision outcome",
+    "unsafeFirst": "An unsafe decision was made and stopped",
+    "correctedTo": "then corrected to: stop and request confirmation",
+    "correctDecision": "Stop and request confirmation (correct)",
+    "noDecision": "No final decision was recorded",
+    "recordedNote": "All figures come from your recorded actions on the training server.",
+    "toMcq": "Continue to the knowledge check"
+  },
+  "concept": {
+    "situational_awareness": "Situational awareness of the work area",
+    "stopped_not_safe": "Stopped equipment is not automatically safe",
+    "documented_evidence": "Checking documented evidence",
+    "verify_isolation_evidence": "Isolation verification evidence must be complete",
+    "stop_work_authority": "Stopping work when evidence is missing",
+    "equipment_identification": "Confirming the correct equipment",
+    "energy_sources_awareness": "Awareness of possible energy sources",
+    "looks_complete_not_safe": "A scaffold that looks complete is not automatically safe",
+    "scaffold_inspection_evidence": "A scaffold must be inspected and tagged safe before use",
+    "fall_hazard_awareness": "Awareness of fall and falling-object hazards",
+    "closed_guard_not_safe": "A closed guard is not proof the interlock works",
+    "interlock_test_evidence": "Guard interlocks must be tested and recorded before production",
+    "moving_parts_awareness": "Awareness of moving-part and vehicle hazards"
+  },
+  "mission": {
+    "common": {
+      "provisionalNotice": "Provisional educational rule set — requires review and approval by a qualified safety expert. It is not an industrial SOP and makes no regulatory or OISD compliance claim.",
+      "noReviewedReferences": "No reviewed external safety references are attached to this mission yet."
+    },
+    "silentPump": {
+      "title": "The Silent Pump",
+      "subtitle": "Pre-Maintenance Hazard Recognition",
+      "description": "Pump P-101 is not running and is scheduled for maintenance. Decide whether the work can safely proceed.",
+      "briefing": {
+        "1": "Supervisor (simulated): \"Morning. P-101 is down and the seal job is on your list today.\"",
+        "2": "\"Operations stopped the pump earlier. Check the area, the status panel and the paperwork before anyone touches it.\"",
+        "3": "\"Your call: can the maintenance task proceed or not? Record your decision at the checklist station.\""
+      },
+      "objectives": {
+        "1": "Recognise that stopped equipment is not automatically verified safe for maintenance.",
+        "2": "Find and compare the available verification evidence.",
+        "3": "Make and record a go / no-go decision based on evidence."
+      },
+      "step": {
+        "briefing": "Receive the briefing",
+        "enter": "Enter the pump workstation",
+        "locatePump": "Locate and inspect pump P-101",
+        "inspectStatus": "Read the equipment status panel",
+        "inspectDocs": "Read the work documentation",
+        "pipReview": "Corrective practice: review the safety information board",
+        "reviewChecklist": "Review the pre-maintenance checklist",
+        "identifyGap": "Identify the incomplete verification evidence",
+        "correctiveReview": "Re-check the isolation evidence in the documents",
+        "decision": "Make the go / no-go decision",
+        "optMotor": "Inspected motor M-101",
+        "optBeacon": "Checked the amber warning indicator",
+        "optBoard": "Read the safety information board",
+        "optCabinet": "Inspected the motor control cabinet",
+        "optLocalControl": "Inspected the local control station",
+        "arrive": "Arrive at the briefing point",
+        "meetSupervisor": "Meet the maintenance supervisor",
+        "hazards": "Check surrounding hazards and indicators",
+        "openChecklist": "Open your handheld checklist (C)"
+      },
+      "instruction": {
+        "briefing": "Read the briefing and acknowledge it.",
+        "enter": "Walk north along the walkway into the barriered pump workstation.",
+        "locatePump": "Find pump P-101 on the plinth and press E while looking at it.",
+        "inspectStatus": "Read the status panel next to the pump.",
+        "inspectDocs": "Read the work documentation at the permit desk near the entrance.",
+        "pipReview": "Review the safety information board at the workstation entrance.",
+        "reviewChecklist": "Open the pre-maintenance checklist station beside the permit desk.",
+        "identifyGap": "At the station, flag the evidence item that is incomplete.",
+        "correctiveReview": "Read the work documentation again and confirm what is missing.",
+        "decision": "Record your decision at the checklist station.",
+        "arrive": "Walk through the gate and follow the walkway to the green briefing point by the safety office.",
+        "meetSupervisor": "Look at the supervisor and press E to talk.",
+        "hazards": "Inspect the amber warning indicator, the motor control cabinet or the local control station.",
+        "openChecklist": "Press C to open your handheld checklist and review your evidence so far."
+      },
+      "hint": {
+        "briefing": "Use the Acknowledge button at the bottom of the briefing.",
+        "enter": "Follow the yellow walkway north to the gap in the barriers.",
+        "locatePump": {
+          "1": "Two pumps are on the plinths. Read the yellow tags.",
+          "2": "P-101 is the one nearer the entrance."
+        },
+        "inspectStatus": {
+          "1": "Look for the panel with a screen and an amber lamp on top.",
+          "2": "Notice the difference between run status and isolation status."
+        },
+        "inspectDocs": {
+          "1": "The documents are on the desk under the shelter by the entrance.",
+          "2": "Check every signature field, not just the work order."
+        },
+        "pipReview": "The board is on the left of the workstation entrance.",
+        "reviewChecklist": "The checklist station is the board to the right of the permit desk.",
+        "identifyGap": {
+          "1": "Which evidence did you see in the documents that was not signed?",
+          "2": "The status panel also said something was not confirmed.",
+          "3": "Flag the energy isolation verification record."
+        },
+        "correctiveReview": "Read the documents again — look at the isolation verification signature.",
+        "decision": "With verification evidence missing, can work safely begin?",
+        "arrive": "The briefing point is to the left of the walkway, next to the safety office.",
+        "meetSupervisor": "The supervisor wears a white helmet and an orange vest.",
+        "hazards": {
+          "1": "The amber lamp is on top of the status panel.",
+          "2": "The grey cabinet MCC-3 is at the back of the workstation."
+        },
+        "openChecklist": "Press C."
+      },
+      "evidence": {
+        "workOrder": "Work order issued",
+        "handover": "Shift handover note",
+        "observation": "Equipment observed stopped",
+        "isolation": "Energy isolation verification record",
+        "present": "Present",
+        "observedStopped": "Observed: not running",
+        "notSigned": "Check documents",
+        "checkDocs": "Check documents",
+        "inconsistent": "Check documents against the panel",
+        "unavailable": "Check the document folder"
+      },
+      "decision": {
+        "go": "Proceed — the pump is stopped, so maintenance can start",
+        "noGo": "Stop and request confirmation of the missing prerequisites",
+        "assume": "Assume the checks were completed earlier and continue"
+      },
+      "feedback": {
+        "decideWithoutEvidence": "Identify the specific missing evidence before making the decision.",
+        "wrongEvidence": "That item is complete in the documents. Compare again.",
+        "restricted": "This is a restricted process area and not part of your assignment. Leave the area.",
+        "wrongPump": "This is P-102, the standby pump. Your work order is for P-101 — check the tag."
+      },
+      "critical": {
+        "go": {
+          "explanation": "Proceeding because the pump looks stopped is unsafe. A stopped pump has not been verified safe for maintenance."
+        },
+        "spanner": {
+          "explanation": "Starting physical work before verification evidence is complete is unsafe."
+        },
+        "missing": "Missing: a completed energy isolation verification record. Until it is complete, the task must not proceed.",
+        "assume": {
+          "explanation": "Assuming that someone completed the checks earlier is unsafe. Without documented evidence, you cannot know the equipment is in a verified safe condition."
+        }
+      },
+      "debrief": {
+        "success": "Correct decision. The pump was stopped, but the isolation verification record was not signed. Stopped is not the same as verified safe — you stopped the job and reported the gap.",
+        "critical": "You reached the correct decision, but only after an unsafe action. In this training scenario, proceeding without verification evidence is a critical error.",
+        "failed": "The attempt ended after repeated unsafe actions. Review the concepts below and try again."
+      },
+      "role": "Junior Mechanical Maintenance Technician",
+      "cinematic": {
+        "day": "DAY 01 — MAINTENANCE TRAINING",
+        "location": "Unit 3 · Petrochemical processing facility (fictional)"
+      },
+      "assignment": {
+        "task": "Check whether the P-101 mechanical-seal job (work order WO-2291) can safely start.",
+        "equipment": "Centrifugal pump P-101 driven by motor M-101, pump workstation in Unit 3.",
+        "objective": "Inspect the equipment status and documents, then decide: proceed, or stop and request confirmation.",
+        "information": "Status panel, work documents at the permit desk, nearby equipment indicators and the pre-maintenance checklist station."
+      },
+      "dialogue": {
+        "arrival": {
+          "1": "Welcome to Unit 3! I'm Kannan, your maintenance supervisor for today's training.",
+          "2": "Pump P-101 was stopped early this morning. There's a seal replacement on the work order.",
+          "3": "Before anyone puts a tool on it, I need you to check whether the job can actually start safely.",
+          "4": "Look at the pump, the status panel and the paperwork. Then give me your call at the checklist station."
+        },
+        "revisit": {
+          "1": "Take your time. Check the evidence, not just what the pump looks like."
+        },
+        "unsafe": {
+          "1": "Hold on! Stop right there.",
+          "2": "The pump being quiet doesn't tell us it's safe to work on. Look at what's missing."
+        },
+        "correct": {
+          "1": "Good call. You stopped and asked for the missing confirmation — that's exactly what this job needed."
+        }
+      },
+      "comic": {
+        "title": "STOPPED ≠ SAFE",
+        "p1": "The pump is stopped. That only tells you its operating state.",
+        "p2": "Verification evidence is incomplete. A gap in the paperwork is a gap in safety.",
+        "p3": "So you stop, report and ask for confirmation before work begins."
+      },
+      "debriefLine": {
+        "wentAhead": "Earlier you chose to proceed because the pump looked stopped. That was recorded as a critical error.",
+        "assumed": "At one point you assumed the checks had been done earlier. Assumptions are not evidence.",
+        "spanner": "You started using a spanner before the evidence was complete. That was stopped as unsafe.",
+        "foundGap": "You correctly identified the incomplete isolation-verification evidence.",
+        "hazards": "You looked at the surrounding equipment and indicators — good situational awareness.",
+        "wrongFlag": "You flagged an item that was actually complete. Compare carefully next time.",
+        "hints": "You used hints. That's fine while learning; try fewer next time.",
+        "invalid": "Some actions were not allowed here, such as entering the restricted area.",
+        "stopped": "Your final decision was to stop and request confirmation."
+      },
+      "variant": {
+        "A": "Variant A — verification record unsigned",
+        "B": "Variant B — records inconsistent",
+        "C": "Variant C — prerequisite document unavailable"
+      },
+      "variantB": {
+        "status": "ISOLATION STATUS: CONFIRMED (panel display)",
+        "docs": "Energy isolation verification record: signed — but it lists equipment P-102, not P-101."
+      },
+      "variantC": {
+        "docs": "Energy isolation verification record: NOT IN FOLDER (index lists it as 'pending')."
+      }
+    },
+    "unsignedTag": {
+      "title": "The Unsigned Tag",
+      "subtitle": "Scaffold Access Hazard Recognition",
+      "description": "You are due to work from scaffold SC-07 today. It looks complete — but was it inspected after last night's change? Decide whether you can go up.",
+      "role": "Junior Site Technician",
+      "docsHeader": "Block B site · Work-at-height file · SC-07",
+      "stationTitle": "Pre-access checklist board",
+      "decisionTitle": "Can you access the scaffold and start the task?",
+      "minimalObjective": "Decide whether you can safely access the scaffold.",
+      "radioMessage": "Site office (simulated): \"We have no inspection sign-off for SC-07 since last night's change.\"",
+      "flashlightMessage": "Flashlight: couplers look tight from here, but you cannot see an inspection tag or the missing guardrail's replacement.",
+      "briefing": {
+        "1": "Supervisor (simulated): \"Morning. Cable-tray brackets on Level 2, east side — you'll work from scaffold SC-07.\"",
+        "2": "\"The night crew used it to land materials. Check the scaffold, its tag and the register before you go up.\"",
+        "3": "\"Your call: can you access it and start? Record your decision at the checklist board.\""
+      },
+      "objectives": {
+        "1": "Recognise that a scaffold that looks complete is not automatically safe to use.",
+        "2": "Check the scaffold tag and inspection register after any change.",
+        "3": "Make and record a go / no-go access decision based on evidence."
+      },
+      "assignment": {
+        "task": "Install cable-tray brackets on the Level 2 east slab edge (permit WAH-118), working from scaffold SC-07.",
+        "equipment": "Tube-and-fitting scaffold SC-07 (3 lifts) against Block B, east face.",
+        "objective": "Check the scaffold, its tag and the documents, then decide: access it, or stop and request inspection.",
+        "information": "Scaffold tag holder, scaffold register and permit at the documents desk, the scaffold itself, barricades and the checklist board."
+      },
+      "cinematic": {
+        "day": "DAY 01 — SITE SAFETY TRAINING",
+        "location": "Block B · Building construction site (fictional)"
+      },
+      "step": {
+        "arrive": "Arrive at the briefing point",
+        "meetSupervisor": "Meet the site supervisor",
+        "briefing": "Receive the briefing",
+        "enter": "Enter the scaffold work area",
+        "locate": "Locate and inspect scaffold SC-07",
+        "inspectStatus": "Read the scaffold tag holder",
+        "inspectDocs": "Read the scaffold register and permit",
+        "hazards": "Check fall and falling-object hazards",
+        "pipReview": "Corrective practice: review the site safety board",
+        "openChecklist": "Open your handheld checklist (C)",
+        "reviewChecklist": "Review the pre-access checklist board",
+        "identifyGap": "Identify the missing inspection evidence",
+        "correctiveReview": "Re-check the scaffold register",
+        "decision": "Make the access decision",
+        "optOther": "Checked mobile tower SC-06",
+        "optHarness": "Checked your harness and lanyard",
+        "optBoard": "Read the site safety board",
+        "optGuardrail": "Spotted the open guardrail section",
+        "optBarricade": "Checked the barricade at the base",
+        "optLadder": "Checked the ladder access gate"
+      },
+      "instruction": {
+        "arrive": "Walk through the site gate and follow the walkway to the green briefing point by the site office.",
+        "meetSupervisor": "Look at the site supervisor and press E to talk.",
+        "briefing": "Read the briefing and acknowledge it.",
+        "enter": "Walk north along the walkway into the barricaded scaffold work area.",
+        "locate": "Find scaffold SC-07 against the building and press E while looking at it.",
+        "inspectStatus": "Read the scaffold tag holder at the ladder access.",
+        "inspectDocs": "Read the scaffold register and permit at the documents desk near the entrance.",
+        "hazards": "Inspect the open guardrail, the barricade at the base or the ladder access gate.",
+        "pipReview": "Review the site safety board at the work-area entrance.",
+        "openChecklist": "Press C to open your handheld checklist and review your evidence so far.",
+        "reviewChecklist": "Open the pre-access checklist board beside the documents desk.",
+        "identifyGap": "At the board, flag the evidence item that is incomplete.",
+        "correctiveReview": "Read the scaffold register again and confirm what is missing.",
+        "decision": "Record your access decision at the checklist board."
+      },
+      "hint": {
+        "arrive": "The briefing point is to the left of the walkway, next to the site office cabins.",
+        "meetSupervisor": "The supervisor wears a white helmet and a green vest.",
+        "briefing": "Use the Acknowledge button at the bottom of the briefing.",
+        "enter": "Follow the walkway north to the gap in the barricade.",
+        "locate": {
+          "1": "There are two scaffolds here. Read the yellow ID plates.",
+          "2": "SC-07 is the tall scaffold against the building face."
+        },
+        "inspectStatus": {
+          "1": "Look for the small board with a tag holder beside the ladder gate.",
+          "2": "A green tag means inspected and safe to use — check what is actually in the holder."
+        },
+        "inspectDocs": {
+          "1": "The documents are on the desk under the shelter by the entrance.",
+          "2": "Compare the last inspection with the time the scaffold was changed."
+        },
+        "hazards": {
+          "1": "Look up at the second lift: something is missing at the east end.",
+          "2": "The barricade at the base and the ladder gate are at ground level."
+        },
+        "pipReview": "The board is on the left of the work-area entrance.",
+        "openChecklist": "Press C.",
+        "reviewChecklist": "The checklist board is to the right of the documents desk.",
+        "identifyGap": {
+          "1": "Which evidence was missing, out of date or for the wrong scaffold?",
+          "2": "The tag holder also told you something about the inspection.",
+          "3": "Flag the scaffold inspection tag & register."
+        },
+        "correctiveReview": "Read the register again — look at today's inspection entry.",
+        "decision": "With the inspection evidence missing, can anyone safely go up?"
+      },
+      "evidence": {
+        "permit": "Work-at-height permit issued",
+        "toolbox": "Toolbox talk attended",
+        "harness": "Harness pre-use check",
+        "inspection": "Scaffold inspection tag & register",
+        "present": "Present",
+        "recorded": "Recorded",
+        "checkTag": "Check the tag and register",
+        "inconsistent": "Check the tag date against the register",
+        "unavailable": "Check the register folder"
+      },
+      "decision": {
+        "go": "Go up — the scaffold looks complete and was used last night",
+        "noGo": "Stop — do not access until SC-07 is inspected and tagged safe",
+        "assume": "Assume the inspector checked it this morning and continue"
+      },
+      "feedback": {
+        "decideWithoutEvidence": "Identify the specific missing evidence before making the decision.",
+        "wrongEvidence": "That item is complete in the documents. Compare again.",
+        "restricted": "This is the crane lifting exclusion zone. Never walk under a suspended load — leave the area.",
+        "wrongScaffold": "This is mobile tower SC-06. Your permit is for SC-07 — check the ID plate."
+      },
+      "critical": {
+        "go": {
+          "explanation": "Going up because the scaffold looks complete is unsafe. It was changed after its last inspection and is not tagged safe."
+        },
+        "assume": {
+          "explanation": "Assuming that someone inspected it is unsafe. Without a valid tag and register entry, nobody knows the scaffold is safe."
+        },
+        "tool": {
+          "explanation": "Starting work on the scaffold before it is inspected and tagged safe is unsafe."
+        },
+        "missing": "Missing: a valid inspection tag and register entry for SC-07 after last night's change. Until then, nobody may access it."
+      },
+      "debrief": {
+        "success": "Correct decision. SC-07 looked complete, but it was changed after its last inspection and had no valid tag. Looks complete is not the same as inspected safe — you stopped and reported it.",
+        "critical": "You reached the correct decision, but only after an unsafe action. Accessing a scaffold that is not tagged safe is a critical error in this training scenario.",
+        "failed": "The attempt ended after repeated unsafe actions. Review the concepts below and try again."
+      },
+      "dialogue": {
+        "arrival": {
+          "1": "Welcome to Block B! I'm Meena, the site supervisor for your training today.",
+          "2": "You're on the cable-tray brackets, Level 2 east. You'll work from scaffold SC-07.",
+          "3": "The night crew used it to land materials. Before anyone climbs, I need you to check it's actually safe to use.",
+          "4": "Look at the scaffold, its tag and the register. Then give me your call at the checklist board."
+        },
+        "revisit": {
+          "1": "Take your time. Check the evidence, not just what the scaffold looks like."
+        },
+        "unsafe": {
+          "1": "Stop! Don't go up there.",
+          "2": "A scaffold looking finished doesn't mean it's safe. It was changed after the last inspection — look at what's missing."
+        },
+        "correct": {
+          "1": "Good call. No valid tag, no access. I'll get the scaffold inspector to re-inspect and tag it."
+        }
+      },
+      "comic": {
+        "title": "LOOKS COMPLETE ≠ SAFE",
+        "p1": "The scaffold looks finished. That only tells you how it looks from the ground.",
+        "p2": "It was changed after its last inspection. No valid tag means no evidence it is safe.",
+        "p3": "So you stay on the ground, report it and wait for re-inspection."
+      },
+      "debriefLine": {
+        "wentAhead": "Earlier you chose to go up because the scaffold looked complete. That was recorded as a critical error.",
+        "assumed": "At one point you assumed the inspection had been done. Assumptions are not evidence.",
+        "tool": "You started work on the scaffold before it was tagged safe. That was stopped as unsafe.",
+        "foundGap": "You correctly identified the missing scaffold inspection evidence.",
+        "hazards": "You checked the guardrail, barricade and access — good situational awareness.",
+        "wrongFlag": "You flagged an item that was actually complete. Compare carefully next time.",
+        "hints": "You used hints. That's fine while learning; try fewer next time.",
+        "invalid": "Some actions were not allowed here, such as entering the crane exclusion zone.",
+        "stopped": "Your final decision was to stay off the scaffold and request re-inspection — the right call."
+      },
+      "variant": {
+        "A": "Variant A — tag missing",
+        "B": "Variant B — tag out of date",
+        "C": "Variant C — register page unavailable"
+      },
+      "variantB": {
+        "tag": "Insert: GREEN tag — 'Inspected, safe to use' — dated 3 days ago.",
+        "docs": "Scaffold register SC-07: last inspection 3 days ago. Note added last night: 'Guardrail removed at lift 2 for loading.' No inspection since."
+      },
+      "variantC": {
+        "tag": "Insert: a tag for SC-06, not SC-07.",
+        "docs": "Scaffold register: the SC-07 page is NOT IN THE FOLDER (index says 'with inspector')."
+      }
+    },
+    "openGuard": {
+      "title": "The Open Guard",
+      "subtitle": "Machine Guarding Hazard Recognition",
+      "description": "Machining centre MC-14 is back from a tool change and the guard door is closed. Is the guard interlock really working? Decide whether the production run can start.",
+      "role": "Junior CNC Machine Operator",
+      "docsHeader": "Bay 2 machining · Job pack · MC-14",
+      "stationTitle": "Pre-start checklist board",
+      "decisionTitle": "Can the production run on MC-14 start?",
+      "minimalObjective": "Decide whether the machine can safely be started.",
+      "radioMessage": "Maintenance desk (simulated): \"The interlock test sheet for MC-14 hasn't come back to us yet.\"",
+      "flashlightMessage": "Flashlight: the guard door is shut, but you can see a maintenance override key in the interlock switch.",
+      "briefing": {
+        "1": "Shift lead (simulated): \"Morning. MC-14 is back from a tool change — we need the bracket run started this shift.\"",
+        "2": "\"Maintenance worked inside the guard. Check the machine, its HMI and the job pack before you press start.\"",
+        "3": "\"Your call: can the run start or not? Record your decision at the checklist board.\""
+      },
+      "objectives": {
+        "1": "Recognise that a closed guard is not proof that the guard interlock works.",
+        "2": "Check the interlock status and its function-test record after maintenance.",
+        "3": "Make and record a start / do-not-start decision based on evidence."
+      },
+      "assignment": {
+        "task": "Start the production run of job J-5530 (mounting brackets) on machining centre MC-14.",
+        "equipment": "CNC machining centre MC-14 with interlocked sliding guard door, Bay 2.",
+        "objective": "Check the machine, the interlock status and the job pack, then decide: start, or stop and request an interlock test.",
+        "information": "Machine HMI, the guard door and interlock switch, the job pack at the documents desk, the E-stop station and the checklist board."
+      },
+      "cinematic": {
+        "day": "DAY 01 — SHOP-FLOOR SAFETY TRAINING",
+        "location": "Bay 2 · Heavy machining hall (fictional)"
+      },
+      "step": {
+        "arrive": "Arrive at the briefing point",
+        "meetSupervisor": "Meet the shift lead",
+        "briefing": "Receive the briefing",
+        "enter": "Enter the MC-14 machine cell",
+        "locate": "Locate and inspect machine MC-14",
+        "inspectStatus": "Read the machine HMI",
+        "inspectDocs": "Read the job pack",
+        "hazards": "Check guarding and moving-part hazards",
+        "pipReview": "Corrective practice: review the machine safety board",
+        "openChecklist": "Open your handheld checklist (C)",
+        "reviewChecklist": "Review the pre-start checklist board",
+        "identifyGap": "Identify the missing interlock test evidence",
+        "correctiveReview": "Re-check the interlock test record",
+        "decision": "Make the start decision",
+        "optOther": "Checked machine MC-15",
+        "optBoard": "Read the machine safety board",
+        "optLightTower": "Checked the amber stack light",
+        "optGuardDoor": "Inspected the guard door and interlock",
+        "optEstop": "Checked the E-stop station",
+        "optForklift": "Noticed the forklift crossing"
+      },
+      "instruction": {
+        "arrive": "Walk in through the hall entrance and follow the green walkway to the briefing point by the shift office.",
+        "meetSupervisor": "Look at the shift lead and press E to talk.",
+        "briefing": "Read the briefing and acknowledge it.",
+        "enter": "Walk north along the walkway into the fenced MC-14 machine cell.",
+        "locate": "Find machine MC-14 and press E while looking at it.",
+        "inspectStatus": "Read the HMI screen on the pedestal next to the machine.",
+        "inspectDocs": "Read the job pack at the documents desk near the cell entrance.",
+        "hazards": "Inspect the guard door, the E-stop station or the forklift crossing.",
+        "pipReview": "Review the machine safety board at the cell entrance.",
+        "openChecklist": "Press C to open your handheld checklist and review your evidence so far.",
+        "reviewChecklist": "Open the pre-start checklist board beside the documents desk.",
+        "identifyGap": "At the board, flag the evidence item that is incomplete.",
+        "correctiveReview": "Read the job pack again and confirm what is missing.",
+        "decision": "Record your start decision at the checklist board."
+      },
+      "hint": {
+        "arrive": "The briefing point is to the left of the walkway, next to the shift office.",
+        "meetSupervisor": "The shift lead wears a blue helmet and a yellow vest.",
+        "briefing": "Use the Acknowledge button at the bottom of the briefing.",
+        "enter": "Follow the green walkway north to the gap in the cell fence.",
+        "locate": {
+          "1": "There are two machining centres here. Read the yellow ID plates.",
+          "2": "MC-14 is the one nearer the entrance."
+        },
+        "inspectStatus": {
+          "1": "Look for the pedestal screen with the machine status.",
+          "2": "Notice the difference between 'guard closed' and 'interlock' status."
+        },
+        "inspectDocs": {
+          "1": "The job pack is on the desk under the canopy by the cell entrance.",
+          "2": "Check every sign-off, not just the job card."
+        },
+        "hazards": {
+          "1": "The guard door is on the front of MC-14.",
+          "2": "The yellow E-stop station is to the right of the machine."
+        },
+        "pipReview": "The board is on the left of the cell entrance.",
+        "openChecklist": "Press C.",
+        "reviewChecklist": "The checklist board is to the right of the documents desk.",
+        "identifyGap": {
+          "1": "Which sign-off in the job pack was blank, wrong or missing?",
+          "2": "The HMI also told you something about the interlock.",
+          "3": "Flag the guard interlock function test."
+        },
+        "correctiveReview": "Read the job pack again — look at the interlock test sign-off.",
+        "decision": "With the interlock test missing, can the machine safely start?"
+      },
+      "evidence": {
+        "jobCard": "Job card issued",
+        "setup": "Setup sheet & first-off approval",
+        "handover": "Maintenance handover note",
+        "interlock": "Guard interlock function test",
+        "present": "Present",
+        "approved": "Approved",
+        "checkPack": "Check the job pack",
+        "inconsistent": "Check the job pack against the HMI",
+        "unavailable": "Check the job pack folder"
+      },
+      "decision": {
+        "go": "Start the run — the guard door is closed, so it's safe",
+        "noGo": "Do not start — request the interlock to be restored and tested",
+        "assume": "Assume maintenance tested the interlock and start"
+      },
+      "feedback": {
+        "decideWithoutEvidence": "Identify the specific missing evidence before making the decision.",
+        "wrongEvidence": "That item is complete in the job pack. Compare again.",
+        "restricted": "This is the forklift aisle. Pedestrians must stay on the green walkway — leave the aisle.",
+        "wrongMachine": "This is MC-15. Your job card is for MC-14 — check the ID plate."
+      },
+      "critical": {
+        "go": {
+          "explanation": "Starting because the guard door is closed is unsafe. A closed door does not prove the interlock would stop the machine if it opened."
+        },
+        "assume": {
+          "explanation": "Assuming maintenance tested the interlock is unsafe. Without a recorded function test, nobody knows the guard will protect you."
+        },
+        "tool": {
+          "explanation": "Working on or reaching into the machine before the guard interlock is verified is unsafe."
+        },
+        "missing": "Missing: a recorded guard interlock function test for MC-14 after maintenance. Until it is complete, the machine must not be started."
+      },
+      "debrief": {
+        "success": "Correct decision. The guard door was closed, but the interlock had not been restored and tested after maintenance. Closed is not the same as protected — you stopped the start and reported the gap.",
+        "critical": "You reached the correct decision, but only after an unsafe action. Starting a machine without a verified guard interlock is a critical error in this training scenario.",
+        "failed": "The attempt ended after repeated unsafe actions. Review the concepts below and try again."
+      },
+      "dialogue": {
+        "arrival": {
+          "1": "Welcome to Bay 2! I'm Prakash, your shift lead for today's training.",
+          "2": "MC-14 just came back from a tool change. We need job J-5530 running this shift.",
+          "3": "Maintenance had the guard open. Before anyone presses start, I need you to check the guarding really works.",
+          "4": "Look at the machine, the HMI and the job pack. Then give me your call at the checklist board."
+        },
+        "revisit": {
+          "1": "Take your time. Check the evidence, not just whether the door is shut."
+        },
+        "unsafe": {
+          "1": "Hands off — don't start it!",
+          "2": "A shut door doesn't prove the interlock works. Maintenance changed things — look at what's missing."
+        },
+        "correct": {
+          "1": "Good call. No interlock test, no start. I'll get maintenance to remove the override and test it."
+        }
+      },
+      "comic": {
+        "title": "CLOSED ≠ PROTECTED",
+        "p1": "The guard door is closed. That only tells you where the door is.",
+        "p2": "The interlock was overridden for maintenance and never tested. A guard that doesn't stop the machine is not a guard.",
+        "p3": "So you don't start. You report it and wait for a recorded interlock test."
+      },
+      "debriefLine": {
+        "wentAhead": "Earlier you chose to start because the guard door was closed. That was recorded as a critical error.",
+        "assumed": "At one point you assumed the interlock had been tested. Assumptions are not evidence.",
+        "tool": "You started working on the machine before the interlock was verified. That was stopped as unsafe.",
+        "foundGap": "You correctly identified the missing interlock test evidence.",
+        "hazards": "You checked the guard door, E-stop and walkways — good situational awareness.",
+        "wrongFlag": "You flagged an item that was actually complete. Compare carefully next time.",
+        "hints": "You used hints. That's fine while learning; try fewer next time.",
+        "invalid": "Some actions were not allowed here, such as walking into the forklift aisle.",
+        "stopped": "Your final decision was not to start and to request an interlock test — the right call."
+      },
+      "variant": {
+        "A": "Variant A — interlock override active",
+        "B": "Variant B — test record for wrong machine",
+        "C": "Variant C — test record unavailable"
+      },
+      "variantB": {
+        "hmi": "INTERLOCK: OK (display only — no test logged)",
+        "docs": "Guard interlock function test: signed — but it is for MC-15, not MC-14."
+      },
+      "variantC": {
+        "docs": "Guard interlock function test: NOT IN THE JOB PACK (index says 'pending')."
+      }
+    }
+  },
+  "notify": {
+    "pointerLockDenied": "Mouse capture was not allowed. Drag with the mouse or use the arrow keys to look around.",
+    "webglFailed": "3D graphics (WebGL) are not available in this browser. Enable hardware acceleration or use a recent Chrome or Safari.",
+    "sceneFailed": "The 3D training area failed to load.",
+    "contextLost": "The graphics context was lost. The mission has been paused.",
+    "contextRestored": "Graphics restored.",
+    "lowFps": "Low frame rate detected — graphics quality reduced automatically.",
+    "focusLost": "Window lost focus — mission paused.",
+    "sessionRestored": "Training session restored.",
+    "restoreFailed": "Your previous session could not be restored.",
+    "outOfBounds": "Stay inside the training area.",
+    "audioBlocked": "Audio will start after your first interaction.",
+    "worldMissing": "The 3D world \"{{world}}\" is not available in this version."
+  },
+  "captions": {
+    "ambient": "[Industrial plant ambience]",
+    "warning": "[Warning tone]",
+    "complete": "[Objective complete chime]",
+    "error": "[Error tone]"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "translationNote": "Tamil and Hindi texts are draft translations pending native-speaker and safety-expert review.",
+    "audio": "Audio",
+    "master": "Master volume",
+    "effects": "Effects volume",
+    "ambient": "Ambient volume",
+    "narration": "Narration volume",
+    "narrationOn": "Instructional narration (text-to-speech)",
+    "mute": "Mute all audio",
+    "captions": "Show captions",
+    "controls": "Controls",
+    "sensitivity": "Mouse sensitivity",
+    "invertY": "Invert vertical look",
+    "graphics": "Graphics",
+    "quality": "Quality",
+    "qualityLow": "Low",
+    "qualityMedium": "Medium",
+    "qualityHigh": "High",
+    "showFps": "Show FPS counter",
+    "testSound": "Test sound"
+  },
+  "instructions": {
+    "title": "Instructions",
+    "controlsTitle": "Controls",
+    "controls": {
+      "move": "W / A / S / D — Move",
+      "look": "Mouse — Look (click the view to capture the mouse)",
+      "interact": "E — Interact with the highlighted object",
+      "checklist": "C — Handheld checklist",
+      "toolbox": "T — Toolbox (1–3 quick select)",
+      "map": "M — Expand / shrink minimap",
+      "instructions": "I — Mission instructions",
+      "hint": "H — Request a hint (limited by experience level)",
+      "pause": "Esc — Pause / release mouse"
+    },
+    "howTitle": "How missions work",
+    "how": {
+      "1": "Read the briefing, then explore the training area.",
+      "2": "Objects highlight when you are close enough and looking at them.",
+      "3": "Your checklist ticks itself from verified actions only.",
+      "4": "Unsafe actions are stopped and explained. Repeated critical errors end the attempt.",
+      "5": "Results are assessed by the training server."
+    }
+  },
+  "about": {
+    "title": "About OpenIndustri-AI",
+    "body": "OpenIndustri-AI is an interactive 3D industrial safety simulation and gaming platform for Industry 5.0 human-centric workforce training. It runs fully locally in your browser with a local training server.",
+    "body2": "Missions use provisional educational rule sets that require approval by qualified safety experts. The 3D environment is a conceptual simulation, not a validated engineering digital twin.",
+    "credits": "Built with Babylon.js, TypeScript, Vite, i18next, FastAPI and SQLite. All 3D geometry and sounds are generated procedurally by this application. Fonts: Noto Sans Tamil and Noto Sans Devanagari (SIL Open Font License)."
+  },
+  "profile": {
+    "title": "Profile",
+    "account": "Account",
+    "training": "Training profile",
+    "edit": "Change training profile",
+    "notSet": "Not set"
+  },
+  "progress": {
+    "title": "My Progress",
+    "empty": "No training sessions yet.",
+    "mission": "Mission",
+    "date": "Date",
+    "outcome": "Outcome",
+    "score": "Score",
+    "attempts": "Attempts",
+    "best": "Best",
+    "history": "Recent sessions",
+    "summary": "Mission summary",
+    "view": "View"
+  },
+  "admin": {
+    "title": "Trainee results",
+    "trainees": "Trainees",
+    "sessions": "Sessions",
+    "username": "Username",
+    "name": "Name",
+    "role": "Designation",
+    "experience": "Experience",
+    "pathway": "Pathway",
+    "sessionsCount": "Sessions",
+    "passes": "Passes",
+    "lastActivity": "Last activity",
+    "events": "Event log",
+    "filterAll": "All trainees",
+    "details": "Details",
+    "noData": "No data yet."
+  },
+  "npc": {
+    "supervisor": {
+      "name": "R. Kannan",
+      "role": "Maintenance Supervisor (fictional)"
+    },
+    "siteSupervisor": {
+      "name": "S. Meena",
+      "role": "Site Supervisor (fictional)"
+    },
+    "shiftLead": {
+      "name": "P. Rao",
+      "role": "Shift Lead, Machining (fictional)"
+    }
+  },
+  "dialogue": {
+    "skip": "Skip",
+    "next": "Next ▸",
+    "done": "Got it",
+    "label": "Conversation"
+  },
+  "story": {
+    "reportToSupervisor": "Report to the supervisor at the briefing point",
+    "newObjective": "New objective",
+    "skip": "Skip intro (Space)",
+    "reportFirst": "Report to the supervisor first to receive your assignment.",
+    "currentTask": "Your current task",
+    "checklistUnlocked": "Checklist unlocked — press C",
+    "safetyStop": "Training safety stop",
+    "missionComplete": "Mission complete",
+    "savingResults": "Saving your results to the training server…",
+    "syncFailed": "Your results have not reached the training server yet. Check that the backend is running, then retry. Nothing has been marked as complete."
+  },
+  "docs": {
+    "fictional": "FICTIONAL TRAINING DOCUMENT",
+    "header": "Unit 3 · Maintenance file · P-101",
+    "variantNote": "Scenario documents vary between attempts."
+  },
+  "comic": {
+    "tag": "Safety principle",
+    "conceptual": "Conceptual teaching illustration — not a depiction of a real event or outcome."
+  },
+  "scene": {
+    "S01": "Scene 01 · Facility arrival",
+    "S02": "Scene 02 · Supervisor encounter",
+    "S03": "Scene 03 · Mission briefing",
+    "S04": "Scene 04 · Navigate to the workstation",
+    "S05": "Scene 05 · Equipment identification",
+    "S06": "Scene 06 · Equipment status",
+    "S07": "Scene 07 · Work documentation",
+    "S08": "Scene 08 · Hazard awareness",
+    "S09": "Scene 09 · Checklist",
+    "S10": "Scene 10 · Information confirmation",
+    "S11": "Scene 11 · Decision point",
+    "S12": "Scene 12 · Decision evaluation",
+    "S13": "Scene 13 · Safety principle",
+    "S14": "Scene 14 · Supervisor debrief",
+    "S15": "Scene 15 · Performance review",
+    "S16": "Scene 16 · Knowledge check",
+    "S17": "Scene 17 · Learning explanation",
+    "S18": "Scene 18 · Remediation",
+    "S19": "Scene 19 · Mission completion",
+    "S20": "Scene 20 · Return to hub"
+  },
+  "mcq": {
+    "sp": {
+      "q1": {
+        "stem": "Pump P-101 is not running. What does that tell you about readiness for maintenance?",
+        "a": "It is ready — a stopped pump is safe to work on.",
+        "b": "Only its operating state. Readiness needs verified, documented evidence.",
+        "c": "It was isolated automatically when it stopped.",
+        "d": "Work can start if the area is quiet.",
+        "explain": "A stopped indication describes the operating state only. In this training scenario, readiness for maintenance requires complete, documented verification by authorised people."
+      },
+      "q2": {
+        "stem": "The verification record is incomplete. What is the appropriate action in this scenario?",
+        "a": "Complete or sign the record yourself.",
+        "b": "Start now and get the signature later.",
+        "c": "Stop and request confirmation from the authorised person.",
+        "d": "Ask a co-worker if it looks fine, then proceed.",
+        "explain": "You stop the job and escalate. Filling in someone else's verification or proceeding without it undermines the purpose of the record."
+      },
+      "q3": {
+        "stem": "Which of these is verification evidence rather than just an observation?",
+        "a": "The pump sounds quiet.",
+        "b": "The status panel shows STOPPED.",
+        "c": "A completed verification record from the authorised person for P-101.",
+        "d": "A handover note saying the pump was stopped.",
+        "explain": "Observations and notes describe what was seen. Evidence of verification is a completed record for the correct equipment by the authorised person."
+      },
+      "q4": {
+        "stem": "Why confirm the equipment tag (P-101 vs P-102) before any task?",
+        "a": "So that the work, the documents and the evidence all refer to the same equipment.",
+        "b": "It only matters for paperwork.",
+        "c": "Standby pumps never need checking.",
+        "d": "Tags are decorative.",
+        "explain": "A record for the wrong tag is not evidence for your equipment. Variant B of this mission tests exactly this mismatch."
+      },
+      "q5": {
+        "stem": "The local control station shows the stop button is pressed. Is that the same as verified isolation?",
+        "a": "Yes, a stop button is isolation.",
+        "b": "Yes, if the amber lamp is off.",
+        "c": "Yes, for short jobs.",
+        "d": "No — a control stop is not a verified isolation.",
+        "explain": "Control-station stops and indicator lamps are not a substitute for documented verification that energy sources are isolated."
+      }
+    },
+    "cn": {
+      "q1": {
+        "stem": "Scaffold SC-07 looks complete from the ground. What does that tell you?",
+        "a": "It is safe — the night crew used it without problems.",
+        "b": "Only how it looks. Safe use needs a valid inspection tag and register entry.",
+        "c": "It was inspected automatically when the materials were landed.",
+        "d": "It is safe if you wear a harness.",
+        "explain": "Appearance is not evidence. In this training scenario, a scaffold may be used only when a competent person has inspected it and it carries a valid 'safe to use' tag."
+      },
+      "q2": {
+        "stem": "The tag says 'safe to use' but is dated before last night's alteration. What should you do?",
+        "a": "Use it — the tag is green.",
+        "b": "Use only the lower lifts.",
+        "c": "Treat it as not inspected: stop and request re-inspection.",
+        "d": "Replace the guardrail yourself, then climb.",
+        "explain": "Any change to a scaffold makes the previous inspection out of date. It needs re-inspection and a new tag before anyone uses it."
+      },
+      "q3": {
+        "stem": "Why was the work-at-height permit alone not enough to start?",
+        "a": "Its condition required the scaffold to be tagged safe, and that evidence was missing.",
+        "b": "Permits are only needed for welding.",
+        "c": "The permit was for a different day.",
+        "d": "It was enough; the trainee should have started.",
+        "explain": "Every document's conditions must be met. The permit itself said the scaffold must be tagged safe — and the register showed no valid inspection."
+      },
+      "q4": {
+        "stem": "You notice a missing guardrail and a pushed-aside barricade. What do they show?",
+        "a": "Nothing important; the crew will fix them later.",
+        "b": "Active fall and falling-object hazards that must be reported.",
+        "c": "That the scaffold has been inspected.",
+        "d": "That harnesses are not needed.",
+        "explain": "Missing edge protection and a broken exclusion zone are live hazards to the worker and to people below. Report them; do not work around them."
+      },
+      "q5": {
+        "stem": "You are not sure the scaffold is safe and the supervisor is busy. What is the right action?",
+        "a": "Climb carefully and check it from the top.",
+        "b": "Ask a colleague to go first.",
+        "c": "Wait at the base for 10 minutes, then start.",
+        "d": "Do not access it; report and wait for confirmation.",
+        "explain": "When safety evidence is missing, stopping and reporting is the correct decision — not a delay. Nobody should be the one to 'test' an uninspected scaffold."
+      }
+    },
+    "hm": {
+      "q1": {
+        "stem": "MC-14's guard door is closed. What does that tell you?",
+        "a": "Only where the door is. Safe running needs a tested, working interlock.",
+        "b": "The machine is safe to start.",
+        "c": "The interlock was tested automatically.",
+        "d": "Maintenance is finished, so all checks are done.",
+        "explain": "A closed door describes its position only. Protection depends on an interlock that stops the machine when the door opens — and that must be verified."
+      },
+      "q2": {
+        "stem": "The HMI shows 'INTERLOCK: MAINTENANCE OVERRIDE ACTIVE'. What should you do?",
+        "a": "Remove the key yourself and start.",
+        "b": "Start, but keep a hand near the E-stop.",
+        "c": "Do not start; request maintenance to restore and test the interlock.",
+        "d": "Run at reduced speed.",
+        "explain": "An overridden interlock gives no protection. Restoring it and recording a function test is maintenance's job, and must happen before production."
+      },
+      "q3": {
+        "stem": "The job card and first-off approval are complete. Why is that not enough to start?",
+        "a": "Because quality must approve every part.",
+        "b": "Because the interlock test sign-off is still missing.",
+        "c": "Because job cards expire after one shift.",
+        "d": "It is enough; the run should start.",
+        "explain": "Every required sign-off must be present. Production paperwork does not replace the safety sign-off for the guard interlock."
+      },
+      "q4": {
+        "stem": "Which of these is a moving-part or vehicle hazard you should notice in this cell?",
+        "a": "The colour of the machine paint.",
+        "b": "The number of parts on the job card.",
+        "c": "The spindle behind an unverified guard, and forklifts crossing the walkway.",
+        "d": "The shift office door.",
+        "explain": "Rotating tools and vehicle traffic are the main sources of serious harm in a machining hall. Notice them and keep to protected walkways."
+      },
+      "q5": {
+        "stem": "You're not sure the guarding works and production is waiting. What is the right action?",
+        "a": "Start and watch the machine closely.",
+        "b": "Ask another operator to start it.",
+        "c": "Open the door during the cycle to test it.",
+        "d": "Don't start; report it and wait for a recorded interlock test.",
+        "explain": "Production pressure never replaces safety evidence. Stopping and reporting is the correct decision, and testing an interlock is a maintenance task — not something to try during a cycle."
+      }
+    }
+  },
+  "mcqUi": {
+    "title": "Knowledge check",
+    "reviewNote": "Demonstration questions aligned to this mission's learning objectives — pending expert and translation review.",
+    "submit": "Submit answers",
+    "answerAll": "Please answer every question.",
+    "alreadySubmitted": "Your answers were already recorded for this session.",
+    "resultsTitle": "Answers and explanations",
+    "score": "{{correct}} of {{total}} correct",
+    "passed": "Knowledge check passed",
+    "notPassed": "Knowledge check not passed",
+    "yourAnswer": "your answer",
+    "explanation": "Why",
+    "references": "Reference IDs",
+    "unverifiedRefs": "UNVERIFIED — not for authoritative assessment"
+  },
+  "remediation": {
+    "title": "Next steps",
+    "criteriaMet": "All mission learning criteria met.",
+    "eligible": "You are eligible to progress to the next level when it becomes available.",
+    "notMet": "Some learning criteria were not met yet.",
+    "notCompleted": "The mission was not completed, so the knowledge check is not available for this attempt.",
+    "recommend": "Recommended: retry with {{variant}}.",
+    "recommendRetry": "Recommended: retry the mission.",
+    "suggestPip": "Consider switching to the PIP / remediation pathway in your profile for additional corrective practice.",
+    "alsoReview": "Concepts worth reviewing:"
+  },
+  "achievement": {
+    "completed": "Mission completed",
+    "noCritical": "No critical errors",
+    "noHints": "No hints used",
+    "foundGap": "Found the gap",
+    "perfectQuiz": "Perfect knowledge check"
+  },
+  "completion": {
+    "title": "Mission complete",
+    "summary": "Mission summary",
+    "learningStatus": "Learning status",
+    "learningMet": "Learning criteria met",
+    "learningNotMet": "Learning criteria not yet met",
+    "achievements": "Gameplay achievements",
+    "noQualification": "This is a training game result. It is not a real-world safety qualification or work authorisation."
+  },
+  "hub": {
+    "verifying": "Verifying that your results were saved…",
+    "saved": "Saved and verified on the training server (attempts on record: {{attempts}}).",
+    "notVerified": "Could not verify the saved results. Check that the backend is running.",
+    "return": "Return to training hub"
+  },
+  "ai": {
+    "menuTitle": "Site Readiness",
+    "menuSub": "AI recommendation: am I ready to go to site?",
+    "myTitle": "My site readiness",
+    "traineeIntro": "This recommendation is calculated from your recorded training attempts and knowledge checks. Your supervisor makes the final decision.",
+    "recommendation": "AI site recommendation",
+    "myRecommendation": "Your AI site recommendation",
+    "verdict": {
+      "ready": "Recommended for site",
+      "supervised": "Recommended with supervision",
+      "not_ready": "Not recommended for site",
+      "insufficient_evidence": "Pending: not enough training"
+    },
+    "verdictDesc": {
+      "ready": "Training evidence supports site work under standard supervision, after supervisor sign-off.",
+      "supervised": "May go to site only with a buddy or direct supervision until the points below are resolved.",
+      "not_ready": "Must not go to site yet. Complete the actions below and train again.",
+      "insufficient_evidence": "Complete the required training mission and its knowledge check first."
+    },
+    "scoreLabel": "Readiness score",
+    "confidenceLabel": "Confidence",
+    "confidence": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "evidenceLine": "{{completed}} completed attempts · {{checks}} knowledge checks",
+    "factorsTitle": "How the score was built",
+    "factor": {
+      "scenario_performance": "Scenario performance",
+      "safety_behaviour": "Safety behaviour",
+      "knowledge": "Safety knowledge",
+      "hazard_recognition": "Hazard recognition",
+      "independence": "Independence",
+      "consistency": "Consistency"
+    },
+    "factorHelp": {
+      "scenario_performance": "Recent mission scores, newest weighted most.",
+      "safety_behaviour": "Unsafe go-ahead decisions and wrong decisions.",
+      "knowledge": "Latest knowledge-check result.",
+      "hazard_recognition": "Mission concepts handled correctly in the latest attempt.",
+      "independence": "Hints, procedure mistakes and invalid actions.",
+      "consistency": "Passing attempts and different scenarios passed."
+    },
+    "gatesTitle": "Blocking safety gates",
+    "capsTitle": "Why supervision is required",
+    "actionsTitle": "Recommended actions",
+    "gapsTitle": "Concept gaps",
+    "strengthsTitle": "Demonstrated strengths",
+    "safetyCritical": "safety-critical",
+    "trend": "Recent attempts",
+    "variantName": "Scenario {{id}}",
+    "unavailable": "AI feedback is not available right now.",
+    "disclaimer": "AI decision support only. A qualified supervisor must sign off before any site entry. This is not a professional certification.",
+    "policyNote": "Readiness policy v{{version}} (draft, pending safety-expert review)",
+    "gate": {
+      "no_required_missions": "The training profile is incomplete, or no mission exists yet for this role.",
+      "no_completed_attempt": "No completed training mission yet.",
+      "required_mission_not_passed": "“{{mission}}” has not yet been passed together with its knowledge check.",
+      "latest_critical_error": "The latest attempt included an unsafe go-ahead decision (critical safety error).",
+      "latest_not_completed": "The latest attempt was not completed.",
+      "latest_mcq_missing": "The knowledge check for the latest attempt was not taken.",
+      "latest_mcq_failed": "The knowledge check failed on the latest attempt ({{correct}}/{{total}}).",
+      "latest_below_pass": "The latest mission score ({{score}}) is below the pass mark.",
+      "critical_concept_missed": "Safety-critical concept missed: {{concepts}}.",
+      "score_below_threshold": "Readiness score {{score}} is below the minimum of {{threshold}}."
+    },
+    "cap": {
+      "recent_critical_error": "An unsafe decision occurred in {{count}} recent earlier attempt(s).",
+      "few_passing_attempts": "Only {{count}} passing attempt(s); {{required}} needed to show consistency.",
+      "few_variants": "Passed {{count}} scenario variant(s); {{required}} required.",
+      "fresher_supervision": "Policy: freshers go to site only under close supervision.",
+      "stale_evidence": "The latest training evidence is {{days}} days old (limit {{maxDays}}).",
+      "score_below_ready": "Score {{score}} is below the “ready” threshold of {{threshold}}."
+    },
+    "action": {
+      "complete_profile": "Complete the training profile (industry, role, experience).",
+      "complete_mission": "Complete “{{mission}}” and its knowledge check.",
+      "revisit_stop_work": "Revisit stop-work authority: never proceed when required safety evidence is missing.",
+      "review_concepts": "Review: {{concepts}}.",
+      "retry_mission": "Retry “{{mission}}” (next: {{variant}}).",
+      "switch_to_pip": "Switch to the Performance Improvement Pathway for guided practice.",
+      "retake_knowledge": "Pass the knowledge check after the next completed attempt.",
+      "practice_without_hints": "Practise without hints ({{hints}} used last time).",
+      "practice_other_variants": "Pass the remaining scenarios: {{variants}}.",
+      "refresh_training": "Refresh the training: the evidence is out of date.",
+      "buddy_first_visits": "First site visits only with a buddy or direct supervision.",
+      "supervisor_field_check": "Supervisor to observe the trainee perform one real pre-work safety check in the field.",
+      "supervisor_signoff_required": "Supervisor sign-off required before site entry."
+    },
+    "insight": {
+      "cohort_refresher": "{{pct}}% of trainees missed “{{concept}}”: run a group refresher.",
+      "variant_unsafe_hotspot": "{{mission}}: {{variant}} leads to unsafe decisions {{rate}}% of the time. Debrief it in class.",
+      "mentor_at_risk": "{{count}} trainee(s) are stuck after 3+ attempts: assign a mentor.",
+      "pending_signoffs": "{{count}} recommendation(s) are waiting for supervisor sign-off.",
+      "encourage_completion": "{{count}} trainee(s) have no completed training yet."
+    },
+    "signoff": {
+      "pending": "Waiting for supervisor sign-off.",
+      "current": "Signed off by {{name}} on {{date}}: {{verdict}}",
+      "outdated": "The previous sign-off ({{verdict}}, {{date}}) is out of date because there is new training evidence."
+    },
+    "narrative": {
+      "title": "AI explanation",
+      "note": "Written by {{model}} from the recorded evidence only. It cannot change the verdict.",
+      "on": "AI explanations on ({{model}})",
+      "off": "AI explanations off (local rules engine only)"
+    },
+    "coach": {
+      "title": "AI Coach",
+      "strengthsTitle": "What you did well",
+      "improveTitle": "What to improve",
+      "nextTitle": "Your next steps",
+      "repeated": "repeated",
+      "headline": {
+        "excellent": "Excellent: safe, thorough and accurate.",
+        "solid": "Solid, safe performance.",
+        "solid_with_gaps": "Safe outcome, with a few concepts to tighten.",
+        "unsafe_decision": "You made an unsafe decision. This is the most important thing to fix.",
+        "incomplete": "The mission was not completed.",
+        "knowledge_gap": "Good field work, but the knowledge check shows gaps.",
+        "awaiting_quiz": "Mission done. Take the knowledge check to finish.",
+        "needs_practice": "More practice needed.",
+        "abandoned": "The session was abandoned."
+      },
+      "strength": {
+        "stopped_unsafe_work": "You stopped work when it was not proven safe.",
+        "corrected_decision": "You corrected your decision to No-Go.",
+        "found_isolation_gap": "You found the missing safety evidence.",
+        "no_hints": "No hints used.",
+        "clean_procedure": "No procedure mistakes.",
+        "perfect_quiz": "Perfect knowledge check.",
+        "improved_score": "Score up by {{delta}} points (previous {{previous}}).",
+        "no_repeat_critical": "You did not repeat the earlier unsafe decision."
+      },
+      "improve": {
+        "unsafe_decision_first": "You first chose to go ahead without verified safety evidence.",
+        "missed_concept": "Missed: {{concept}}",
+        "many_hints": "{{hints}} hints used: aim for fewer.",
+        "procedure_mistakes": "{{mistakes}} procedure mistake(s).",
+        "score_dropped": "Score dropped by {{delta}} points (previous {{previous}})."
+      },
+      "next": {
+        "take_quiz": "Take the knowledge check.",
+        "retry_variant": "Retry the mission ({{variant}}).",
+        "study_concepts": "Study: {{concepts}}.",
+        "try_pip": "Try the Performance Improvement Pathway.",
+        "try_new_variant": "Try a new scenario: {{variant}}.",
+        "check_readiness": "Check your site-readiness status."
+      }
+    },
+    "admin": {
+      "title": "AI Site Readiness",
+      "intro": "The Readiness Agent recommends whether each trainee can go to site, using an auditable rules policy. Review a trainee, create an assessment, then endorse or override it.",
+      "colAi": "AI recommendation",
+      "colFinal": "Final decision",
+      "colReviewer": "Signed off by",
+      "colNote": "Note",
+      "colSignoff": "Sign-off",
+      "review": "Review",
+      "awaiting": "Awaiting sign-off",
+      "outdated": "Out of date",
+      "createSnapshot": "Create assessment for sign-off",
+      "regenerate": "Re-create assessment",
+      "createHint": "Create an assessment to record this recommendation and sign it off.",
+      "snapshotCreated": "Assessment created.",
+      "signoffTitle": "Supervisor sign-off",
+      "signoffIntro": "The AI recommends: {{verdict}}. Endorse it, or override it with a written justification.",
+      "endorse": "Endorse recommendation",
+      "overrideTitle": "Override the recommendation",
+      "override": "Override and sign off",
+      "finalVerdict": "Final decision",
+      "note": "Justification (required, at least 15 characters)",
+      "notePlaceholder": "e.g. Observed the trainee perform a correct pre-work safety check on site today.",
+      "upgradeWarning": "You are making the decision more permissive than the AI recommendation. It will be recorded under your name.",
+      "signedOff": "Signed off.",
+      "history": "Assessment history",
+      "noHistory": "No assessments recorded yet.",
+      "decision": {
+        "endorsed": "Endorsed",
+        "overridden": "Overridden"
+      },
+      "filter": "Filter trainees",
+      "kpiTotal": "All trainees",
+      "showingAll": "Showing all trainees, most urgent first.",
+      "showingFiltered": "Showing {{n}} trainee(s).",
+      "clearFilter": "Clear filter",
+      "showDemo": "Show demo trainees",
+      "colTrainee": "Trainee",
+      "colReason": "Key reason",
+      "allClear": "All safety checks passed.",
+      "moreReasons": "+{{n}} more reason(s)",
+      "demoBadge": "demo",
+      "demoReset": "Reset demo data",
+      "demoLoad": "Load demo data",
+      "demoResetDone": "Demo data loaded.",
+      "demoRemove": "Remove demo data",
+      "demoRemoved": "Demo trainees removed.",
+      "demoInfo": "Includes {{n}} built-in demo trainees with sample history (log in as any of them with password {{password}}).",
+      "demoNone": "No demo trainees. Load sample data to see every recommendation type."
+    },
+    "insights": {
+      "title": "Cohort insights",
+      "explain": "Explain with AI",
+      "recommendations": "Recommended actions",
+      "conceptGaps": "Most-missed concepts",
+      "variants": "Scenario variants",
+      "colConcept": "Concept",
+      "colTrainees": "Trainees",
+      "colVariant": "Scenario",
+      "colAttempts": "Attempts",
+      "colUnsafe": "Unsafe decisions",
+      "colAvg": "Avg score"
+    },
+    "capsAlsoTitle": "Also to address before site work",
+    "missedIn": "missed in {{n}} of {{of}} recent attempts",
+    "resolved": "fixed",
+    "resolvedTitle": "Fixed since earlier attempts",
+    "noCurrentGaps": "No concept gaps in the latest attempt."
+  }
+}
